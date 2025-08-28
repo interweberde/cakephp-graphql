@@ -15,15 +15,16 @@ class AuthenticationServiceProvider implements \Authentication\AuthenticationSer
 
 		$service->loadAuthenticator('Authentication.Token', [
 			'header' => Configure::read('Authentication.tokenHeader', 'Authorization'),
+			'identifier' => [
+				'Authentication.Token' =>[
+					'resolver' => [
+						'className' => TokenResolver::class,
+					],
+				],
+			]
 		]);
 
 		$service->loadAuthenticator('Authentication.Session');
-
-		$service->loadIdentifier('Authentication.Token', [
-			'resolver' => [
-				'className' => TokenResolver::class,
-			],
-		]);
 
 		return $service;
 	}
