@@ -36,14 +36,13 @@ class IdMatcher extends BaseMatcher {
 				return $query;
 			}
 
-			return $query
-				->where($exp->in(
-					$pk,
-					$query->getRepository()->find()
-						->select($pk)
-						->leftJoinWith($relation)
-						->where($filterExp)
-				));
+			return $exp->in(
+				$pk,
+				$query->getRepository()->find()
+					->select($pk)
+					->leftJoinWith($relation)
+					->where($filterExp)
+			);
 		};
 	}
 }
