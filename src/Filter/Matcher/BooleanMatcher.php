@@ -14,6 +14,6 @@ class BooleanMatcher extends Matcher {
 	}
 
 	public function build(SelectQuery $query, ExpressionInterface|string $field): QueryExpression {
-		return $query->newExpr()->eq($field, $this->eq);
+		return $query->expr()->eq($field, $this->eq);
 	}
 }

@@ -23,7 +23,7 @@ abstract class BaseMatcher extends Matcher {
 	 * @return QueryExpression
 	 */
 	protected function buildBasic(SelectQuery $query, ExpressionInterface|string $field): QueryExpression {
-		$expr = $query->newExpr();
+		$expr = $query->expr();
 
 		if ($this->eq !== null) {
 			$expr = $expr->eq($field, $this->eq);

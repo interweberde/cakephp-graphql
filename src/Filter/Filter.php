@@ -37,11 +37,11 @@ class Filter {
 			if ($filter instanceof Matcher) {
 				$expr = $filter->build($q, $filter->aliasField($q, $field, $alias));
 			} elseif ($filter instanceof \Closure) {
-				$res = $filter($q, $q->newExpr());
+				$res = $filter($q, $q->expr());
 
 				if ($res instanceof DbSelectQuery) {
 					$q = $res;
-					$expr = $q->newExpr();
+					$expr = $q->expr();
 				} elseif ($res instanceof ExpressionInterface) {
 					$expr = $res;
 				} else {

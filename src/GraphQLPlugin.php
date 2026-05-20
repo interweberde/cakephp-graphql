@@ -13,7 +13,7 @@ use Cake\Routing\RouteBuilder;
 /**
  * Plugin for GraphQL
  */
-class Plugin extends BasePlugin {
+class GraphQLPlugin extends BasePlugin {
 	/**
 	 * Load all the plugin configuration and bootstrap logic.
 	 *

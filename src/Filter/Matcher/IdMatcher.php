@@ -33,7 +33,7 @@ class IdMatcher extends BaseMatcher {
 			);
 
 			if (!$filterExp->count()) {
-				return $query;
+				return $exp;
 			}
 
 			return $exp->in(

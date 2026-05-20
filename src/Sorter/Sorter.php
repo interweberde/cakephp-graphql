@@ -17,7 +17,7 @@ class Sorter {
 	public function apply(SelectQuery $q): SelectQuery {
 		foreach ($this->orderExpressions as $key => $expr) {
 			if (!$expr instanceof OrderClauseExpression) {
-				$this->orderExpressions[$key] = $expr($q->newExpr(), $q);
+				$this->orderExpressions[$key] = $expr($q->expr(), $q);
 				continue;
 			}
 
