@@ -656,13 +656,14 @@ class QueryOptimizer {
 				continue;
 			}
 
-			$result = array_merge($result, QueryOptimizer::getContainKeys(
+			$addToResult = QueryOptimizer::getContainKeys(
 				$Model->getAssociation($itemKey)->getTarget(),
 				$item,
 				$key
 					? $key . '.' . $itemKey
 					: $itemKey
-			));
+			);
+			$result = array_merge_recursive($result, $addToResult);
 		}
 
 		return $result;
