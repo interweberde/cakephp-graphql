@@ -16,7 +16,13 @@ class IdMatcher extends BaseMatcher {
 		?array $nin,
 		?bool $null
 	) {
-		parent::__construct($eq, $neq, $in, $nin, $null);
+		parent::__construct(
+			$eq?->val(),
+			$neq?->val(),
+			$in ? array_map(fn (ID $i) => $i->val(), $in) : null,
+			$nin ? array_map(fn (ID $i) => $i->val(), $nin) : null,
+			$null
+		);
 	}
 
 	public function build(SelectQuery $query, ExpressionInterface|string $field): QueryExpression {
