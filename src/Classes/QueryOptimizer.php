@@ -330,8 +330,8 @@ class QueryOptimizer {
 			}
 
 			// we get an array of booleans with numeric keys when the same field is requested multiple times
-			if (is_array($value) && !array_filter($value, fn ($key) => !is_numeric($key), ARRAY_FILTER_USE_KEY)) {
-				$value = (bool) in_array(true, $value);
+			if (is_array($value) && !array_filter($value, fn ($value, $key) => !is_bool($value) || !is_numeric($key), ARRAY_FILTER_USE_BOTH)) {
+				$value = in_array(true, $value);
 			}
 
 			yield $field => $value;
@@ -517,7 +517,7 @@ class QueryOptimizer {
 	 * @throws \RuntimeException
 	 */
 	protected static function _getModelFieldsAndContainCached(ResolveInfo|array $info, Table $Model, bool $pagination, SelectQuery $query): array {
-		$lookupTypes = [$Model::class];
+		$lookupTypes = [$Model->getEntityClass()];
 
 		if ($info instanceof ResolveInfo) {
 			$_fields = $info->getFieldSelection(6);
