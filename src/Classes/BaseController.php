@@ -3,18 +3,10 @@ declare(strict_types=1);
 
 namespace Interweber\GraphQL\Classes;
 
-use Authorization\AuthorizationServiceInterface;
-use Cake\Datasource\EntityInterface;
 use Cake\Log\LogTrait;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Cake\ORM\Table;
-use GraphQL\Type\Definition\ResolveInfo;
-use Interweber\GraphQL\Exception\ForbiddenException;
-use Interweber\GraphQL\Filter\Filter;
 use Interweber\GraphQL\Handler\AuthenticationServiceDataHandler;
-use Interweber\GraphQL\Handler\IdentityDataHandler;
-use Interweber\GraphQL\Sorter\Sorter;
-use TheCodingMachine\GraphQLite\Types\ID;
 
 /**
  * @template T of \Cake\ORM\Table
