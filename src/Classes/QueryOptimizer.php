@@ -265,11 +265,41 @@ class QueryOptimizer {
 			yield $forceField => true;
 		}
 
+		$aliasedAttributes = [];
+		foreach ($lookupTypes as $lookupType) {
+			$aliasedAttributes += Cache::remember(
+				static::_escapeCacheKey('aliasedAttributes::' . $lookupType),
+				function () use ($lookupType) {
+					$entityReflection = new ReflectionClass($lookupType);
+					$fields = $entityReflection->getAttributes(MagicField::class);
+
+					$res = array_filter(
+						array_map(
+							static fn (\ReflectionAttribute $attr) => [
+								$attr->getArguments()['name'] ?? null,
+								$attr->getArguments()['sourceName'] ?? null
+							],
+							$fields,
+						),
+						static fn (array $res) => $res[0] !== null && $res[1] !== null
+					);
+
+					return array_combine(
+						array_map(fn ($a) => $a[0], $res),
+						array_map(fn ($a) => $a[1], $res),
+					);
+				},
+				'graphql',
+			);
+		}
+
 		foreach ($_fields as $field => $value) {
 			if (is_numeric($field)) {
 				$field = $value;
 				$value = true;
 			}
+
+			$field = $aliasedAttributes[$field] ?? $field;
 
 			if ($field == '__typename') {
 				continue;
