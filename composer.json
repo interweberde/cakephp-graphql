@@ -14,6 +14,7 @@
         "cakephp/authentication": "^2.9.0",
         "cakephp/authorization": "^2.2.0",
         "thecodingmachine/graphqlite": "^v6.2.2",
+        "webonyx/graphql-php": "<=15.52.0",
         "php-di/php-di": "^7.0.2"
     },
     "require-dev": {

@@ -21,6 +21,11 @@ class QuxsFixture extends TestFixture {
 				'bar_id' => 1,
 				'title' => 'Qux 1',
 			],
+			[
+				'id' => 2,
+				'bar_id' => 2,
+				'title' => 'Qux 2',
+			],
 		];
 		parent::init();
 	}

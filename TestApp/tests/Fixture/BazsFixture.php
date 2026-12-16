@@ -21,6 +21,11 @@ class BazsFixture extends TestFixture {
 				'foo_id' => 1,
 				'title' => 'Baz 1',
 			],
+			[
+				'id' => 2,
+				'foo_id' => 1,
+				'title' => 'Baz 2',
+			],
 		];
 		parent::init();
 	}

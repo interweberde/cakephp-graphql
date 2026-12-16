@@ -3,10 +3,15 @@ declare(strict_types=1);
 
 namespace TestApp\Policy;
 
+use Cake\Core\Configure;
 use Cake\ORM\Query;
 
 class BazsTablePolicy extends TablePolicy {
 	public function scopeShow($user, Query $query): Query {
+		if (Configure::read('TestApp.scopeBazsForTest')) {
+			return $query->where(['Bazs.id !=' => 1]);
+		}
+
 		return $query;
 	}
 
