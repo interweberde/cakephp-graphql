@@ -3,8 +3,11 @@ declare(strict_types=1);
 
 namespace {{ namespace }}\GraphQL\Sorter;
 
+use TheCodingMachine\GraphQLite\Annotations\EnumValue;
+
 enum {{ name }}SorterFields: string {
 {% for field in fields %}
+	#[EnumValue]
 	case {{ field|upper }} = '{{ field }}';
 {% endfor %}
 }
