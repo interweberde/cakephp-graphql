@@ -590,6 +590,19 @@ class QueryOptimizer {
 
 		['select' => $select, 'contain' => $contain] = static::_getModelFieldsAndContainCached($info, $Model, $pagination, $query);
 
+		$containKeys = collection(array_keys($contain))
+			->map(static function (string $key) {
+				$parts = explode('.', $key);
+
+				return array_map(
+					fn(int $len) => implode('.', array_slice($parts, 0, $len)),
+					range(1, count($parts))
+				);
+			})
+			->unfold()
+			->unique()
+			->toList();
+
 		foreach ($contain as $key => $value) {
 			$contain[$key] = function (SelectQuery $q) use ($query, $authorizationScopes, $applyScope, $value, $key) {
 				$q = $applyScope($authorizationScopes[$key] ?? $authorizationScopes['assoc'] ?? $authorizationScopes['default'], $q);
@@ -626,6 +639,14 @@ class QueryOptimizer {
 				}
 
 				return $q->select($fields);
+			};
+		}
+
+		$missing = array_diff($containKeys, array_keys($contain));
+
+		foreach ($missing as $key) {
+			$contain[$key] = function (SelectQuery $q) use ($authorizationScopes, $applyScope, $key) {
+				return $applyScope($authorizationScopes[$key] ?? $authorizationScopes['assoc'] ?? $authorizationScopes['default'], $q);
 			};
 		}
 
