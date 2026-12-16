@@ -6,6 +6,7 @@ namespace Interweber\GraphQL\Command;
 use Authorization\AuthorizationServiceInterface;
 use Cake\Command\Command;
 use Cake\Console\Arguments;
+use Cake\Console\CommandFactoryInterface;
 use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
 use Cake\Event\Event;
@@ -17,6 +18,10 @@ use Interweber\GraphQL\Classes\SchemaGenerator;
  * PrintSchema command.
  */
 class PrintSchemaCommand extends Command {
+	public function __construct(protected SchemaGenerator $schemaGenerator, ?CommandFactoryInterface $factory = null) {
+		parent::__construct($factory);
+	}
+
 	/**
 	 * Hook method for defining this command's option parser.
 	 *
@@ -41,10 +46,9 @@ class PrintSchemaCommand extends Command {
 	 * @return null|void|int The exit code or null for success
 	 */
 	public function execute(Arguments $args, ConsoleIo $io) {
-		$container = SchemaGenerator::makeContainer();
-		$container->set(AuthorizationServiceInterface::class, new MockAuthorizationService());
+		$this->schemaGenerator->getContainer()->add(AuthorizationServiceInterface::class, new MockAuthorizationService());
 
-		$schemaFactory = SchemaGenerator::getSchemaFactory($container);
+		$schemaFactory = $this->schemaGenerator->getSchemaFactory();
 
 		$this->getEventManager()->dispatch(new Event('beforeCreateGraphQlSchema', $this, ['factory' => $schemaFactory]));
 

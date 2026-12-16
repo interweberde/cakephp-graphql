@@ -9,6 +9,8 @@ use Cake\Core\ContainerInterface;
 use Cake\Core\PluginApplicationInterface;
 use Cake\Http\MiddlewareQueue;
 use Cake\Routing\RouteBuilder;
+use Interweber\GraphQL\Classes\SchemaGenerator;
+use TheCodingMachine\GraphQLite\SchemaFactory;
 
 /**
  * Plugin for GraphQL
@@ -73,6 +75,6 @@ class GraphQLPlugin extends BasePlugin {
 	 * @link https://book.cakephp.org/4/en/development/dependency-injection.html#dependency-injection
 	 */
 	public function services(ContainerInterface $container): void {
-		// Add your services here
+		$container->add(SchemaGenerator::class, fn () => new SchemaGenerator($container));
 	}
 }

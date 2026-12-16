@@ -6,13 +6,16 @@ namespace Interweber\GraphQL\Controller;
 use Authentication\Controller\Component\AuthenticationComponent;
 use Authorization\AuthorizationServiceInterface;
 use Authorization\Controller\Component\AuthorizationComponent;
+use Cake\Controller\ComponentRegistry;
 use Cake\Controller\Controller;
 use Cake\Core\Configure;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Event\Event;
+use Cake\Event\EventManagerInterface;
 use Cake\Http\Exception\ForbiddenException;
 use Cake\Http\Response;
 use Cake\Http\ResponseFactory;
+use Cake\Http\ServerRequest;
 use Cake\ORM\Exception\PersistenceFailedException;
 use Cake\View\JsonView;
 use GraphQL\Error\DebugFlag;
@@ -33,6 +36,10 @@ use TheCodingMachine\GraphQLite\Schema;
  * @property AuthorizationComponent $Authorization
  */
 class GraphqlController extends Controller {
+	public function __construct(protected SchemaGenerator $schemaGenerator, ServerRequest $request, ?string $name = null, ?EventManagerInterface $eventManager = null, ?ComponentRegistry $components = null) {
+		parent::__construct($request, $name, $eventManager, $components);
+	}
+
 	protected ?string $modelClass = null;
 
 	/**
@@ -110,10 +117,9 @@ class GraphqlController extends Controller {
 			return WebonyxErrorHandler::errorHandler($errors, $formatter);
 		};
 
-		$container = SchemaGenerator::makeContainer();
-		$container->set(AuthorizationServiceInterface::class, $this->request->getAttribute('authorization'));
+		$this->schemaGenerator->getContainer()->add(AuthorizationServiceInterface::class, $this->request->getAttribute('authorization'));
 
-		$schemaFactory = SchemaGenerator::getSchemaFactory($container);
+		$schemaFactory = $this->schemaGenerator->getSchemaFactory();
 
 		$schemaFactory
 			->setAuthenticationService(new AuthenticationService($this->request))

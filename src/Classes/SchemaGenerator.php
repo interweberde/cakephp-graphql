@@ -8,28 +8,18 @@ use Cake\Core\Configure;
 use Cake\Core\Plugin;
 use Cake\Event\Event;
 use Cake\Event\EventManager;
-use DI\Definition\Source\SourceCache;
 use Interweber\GraphQL\Mapper\DateTypeMapperFactory;
 use Interweber\GraphQL\Mapper\SubscriptionTypeMapperFactory;
 use Kcs\ClassFinder\Finder\ComposerFinder;
 use Kcs\ClassFinder\Finder\FinderInterface;
+use Psr\Container\ContainerInterface;
 use TheCodingMachine\GraphQLite\SchemaFactory;
 
 class SchemaGenerator {
-	public static function makeContainer(): \DI\Container {
-		$builder = new \DI\ContainerBuilder();
-		if (!Configure::read('debug')) {
-			$builder->addDefinitions(TMP . 'di-classes.php');
-			$builder->enableCompilation(TMP . 'di-cache');
-			if (SourceCache::isSupported()) {
-				$builder->enableDefinitionCache();
-			}
-		}
-
-		return $builder->build();
+	public function __construct(protected ContainerInterface $container) {
 	}
 
-	public static function getSchemaFactory(\Psr\Container\ContainerInterface $container): SchemaFactory {
+	public function getSchemaFactory(): SchemaFactory {
 		$cache = Cache::pool('graphql');
 
 		$pluginPath = Plugin::classPath('Interweber/GraphQL');
@@ -51,7 +41,7 @@ class SchemaGenerator {
 				->notInNamespace('App\\Test\\');
 		}
 
-		$factory = new SchemaFactory($cache, $container);
+		$factory = new SchemaFactory($cache, $this->container);
 		$factory->setFinder($classNameMapper);
 		$factory
 			->addNamespace(Configure::read('App.namespace') . '\\GraphQL\\Controller')
@@ -69,5 +59,9 @@ class SchemaGenerator {
 		EventManager::instance()->dispatch(new Event('onCreateGraphQlSchemaFactory', null, ['factory' => $factory]));
 
 		return $factory;
+	}
+
+	public function getContainer(): ContainerInterface {
+		return $this->container;
 	}
 }
