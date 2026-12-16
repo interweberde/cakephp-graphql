@@ -23,6 +23,6 @@ class BazsController extends BaseController {
 		User $identity,
 		ID $id
 	): Baz {
-		return $this->_fetchEntityByPK($resolveInfo, $identity, $id);
+		return $this->dataHandler->fetchEntityByPK($resolveInfo, $identity, $id);
 	}
 }

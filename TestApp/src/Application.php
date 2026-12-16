@@ -17,19 +17,24 @@ declare(strict_types=1);
 
 namespace TestApp;
 
+use Authentication\AuthenticationServiceProviderInterface;
 use Authentication\Middleware\AuthenticationMiddleware;
 use Authorization\AuthorizationServiceInterface;
+use Authorization\AuthorizationServiceProviderInterface;
 use Authorization\Middleware\AuthorizationMiddleware;
 use Cake\Core\Configure;
 use Cake\Core\ContainerInterface;
 use Cake\Datasource\FactoryLocator;
 use Cake\Error\Middleware\ErrorHandlerMiddleware;
+use Cake\Event\EventManagerInterface;
 use Cake\Http\BaseApplication;
 use Cake\Http\Middleware\BodyParserMiddleware;
 use Cake\Http\MiddlewareQueue;
+use Cake\ORM\Locator\TableContainer;
 use Cake\ORM\Locator\TableLocator;
 use Cake\Routing\Middleware\AssetMiddleware;
 use Cake\Routing\Middleware\RoutingMiddleware;
+use Interweber\GraphQL\Classes\SchemaGenerator;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use TestApp\Model\Entity\User;
@@ -52,17 +57,11 @@ class Application extends BaseApplication {
 		// Call parent to load bootstrap from files.
 		parent::bootstrap();
 
-		if (PHP_SAPI === 'cli') {
-			$this->bootstrapCli();
-		} else {
-			FactoryLocator::add(
-				'Table',
-				(new TableLocator())->allowFallbackClass(false)
-			);
-		}
-
-		// Load more plugins here
-		$this->addPlugin('Interweber/GraphQL', ['bootstrap' => true, 'routes' => true]);
+		// By default, does not allow fallback classes.
+		FactoryLocator::add(
+			'Table',
+			(new TableLocator())->allowFallbackClass(false),
+		);
 	}
 
 	/**
@@ -74,8 +73,7 @@ class Application extends BaseApplication {
 	public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue {
 		$middlewareQueue
 			->add(function (ServerRequestInterface $request, RequestHandlerInterface $handler) {
-				// remove glob header as this will lead CakePHP to respond with html even though
-				// json is expected (apollo is great - isn't it?)
+				// remove glob header as this will lead CakePHP to respond with html even though json is expected
 				$accept = array_filter($request->getHeader('Accept'), function (string $elem) {
 					return $elem !== '*/*';
 				});
@@ -89,9 +87,10 @@ class Application extends BaseApplication {
 
 				return $handler->handle($request);
 			})
+
 			// Catch any exceptions in the lower layers,
 			// and make an error page/response
-			->add(new ErrorHandlerMiddleware(Configure::read('Error')))
+			->add(new ErrorHandlerMiddleware(Configure::read('Error'), $this))
 
 			// Handle plugin/theme assets like CakePHP normally does.
 			->add(new AssetMiddleware([
@@ -100,10 +99,8 @@ class Application extends BaseApplication {
 
 			// Add routing middleware.
 			// If you have a large number of routes connected, turning on routes
-			// caching in production could improve performance. For that when
-			// creating the middleware instance specify the cache config name by
-			// using it's second constructor argument:
-			// `new RoutingMiddleware($this, '_cake_routes_')`
+			// caching in production could improve performance.
+			// See https://github.com/CakeDC/cakephp-cached-routing
 			->add(new RoutingMiddleware($this))
 			->add(new AuthenticationMiddleware($this->getContainer()->get(AuthenticationServiceProvider::class)))
 			->add(new AuthorizationMiddleware($this->getContainer()->get(AuthorizationServiceProvider::class), [
@@ -114,15 +111,8 @@ class Application extends BaseApplication {
 
 			// Parse various types of encoded request bodies so that they are
 			// available as array through $request->getData()
-			// https://book.cakephp.org/4/en/controllers/middleware.html#body-parser-middleware
+			// https://book.cakephp.org/5/en/controllers/middleware.html#body-parser-middleware
 			->add(new BodyParserMiddleware());
-
-			// Cross Site Request Forgery (CSRF) Protection Middleware
-			// https://book.cakephp.org/4/en/security/csrf.html#cross-site-request-forgery-csrf-middleware
-//            ->add(new CsrfProtectionMiddleware([
-//                'httponly' => false,
-//            ]))
-
 
 		return $middlewareQueue;
 	}
@@ -135,23 +125,21 @@ class Application extends BaseApplication {
 	 * @link https://book.cakephp.org/4/en/development/dependency-injection.html#dependency-injection
 	 */
 	public function services(ContainerInterface $container): void {
-		$container->add(AuthenticationServiceProvider::class);
-		$container->add(AuthorizationServiceProvider::class);
+		$container->delegate(new TableContainer());
+
+		$container->add(AuthenticationServiceProviderInterface::class, new AuthenticationServiceProvider());
+		$container->add(AuthorizationServiceProviderInterface::class, new AuthorizationServiceProvider());
+		$container->add(SchemaGenerator::class, new SchemaGenerator($container));
 	}
 
 	/**
-	 * Bootstrapping for CLI application.
+	 * Register custom event listeners here
 	 *
-	 * That is when running commands.
-	 *
-	 * @return void
+	 * @param \Cake\Event\EventManagerInterface $eventManager
+	 * @return \Cake\Event\EventManagerInterface
+	 * @link https://book.cakephp.org/5/en/core-libraries/events.html#registering-listeners
 	 */
-	protected function bootstrapCli(): void {
-		$this->addOptionalPlugin('Cake/Repl');
-		$this->addOptionalPlugin('Bake');
-
-		$this->addPlugin('Migrations');
-
-		$this->addOptionalPlugin('IdeHelper');
+	public function events(EventManagerInterface $eventManager): EventManagerInterface {
+		return $eventManager;
 	}
 }

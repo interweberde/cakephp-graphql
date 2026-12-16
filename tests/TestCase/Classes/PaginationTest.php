@@ -7,17 +7,27 @@ use Cake\TestSuite\TestCase;
 use Interweber\GraphQL\Classes\CakeORMPaginationResult;
 use Interweber\GraphQL\Test\TestCase\GraphQLTestTrait;
 use TestApp\Model\Entity\Foo;
+use TestApp\Model\Table\FoosTable;
 
 class PaginationTest extends TestCase {
 	use GraphQLTestTrait;
 
-	protected $fixtures = ['app.Users', 'app.Foos', 'app.Bazs', 'app.Bars', 'app.BarsBazs', 'app.Quxs'];
+	protected array $fixtures = ['app.Users', 'app.Foos', 'app.Bazs', 'app.Bars', 'app.BarsBazs', 'app.Quxs'];
+
+	protected FoosTable $Foos;
+
+	protected function setUp(): void {
+		parent::setUp();
+
+		$this->Users = $this->fetchTable('Users');
+		$this->Foos = $this->fetchTable('Foos');
+	}
 
 	protected function send(int $offset) {
 		//language=GraphQL
 		$query = "
 			query (\$offset: Int!) {
-				foos(sorter: { fields: [ID_ASC] }) {
+				foos(sorter: { fields: [{ field: FOO_ID, direction: ASC }] }) {
 					items(limit: 1, offset: \$offset) {
 						id
 					}
@@ -50,13 +60,11 @@ class PaginationTest extends TestCase {
 		$this->assertEquals('3', $p[0]['id']);
 
 		$p = $this->send(3);
-		$this->assertNull($p);
+		$this->assertEmpty($p);
 	}
 
 	public function testResultClass() {
-		$Foos = $this->getTableLocator()->get('Foos');
-
-		$query = $Foos->find();
+		$query = $this->Foos->find();
 
 		$result = new CakeORMPaginationResult($query, mapResult: fn (Foo $f) => $f->id);
 
@@ -69,9 +77,7 @@ class PaginationTest extends TestCase {
 	}
 
 	public function testPageClass() {
-		$Foos = $this->getTableLocator()->get('Foos');
-
-		$query = $Foos->find();
+		$query = $this->Foos->find();
 
 		$result = new CakeORMPaginationResult($query, mapResult: fn (Foo $f) => $f->id);
 

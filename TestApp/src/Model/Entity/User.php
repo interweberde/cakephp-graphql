@@ -28,7 +28,7 @@ class User extends Entity implements UserInterface {
 	 *
 	 * @var array<string, bool>
 	 */
-	protected $_accessible = [
+	protected array $_accessible = [
 		'id' => false,
 		'title' => true,
 	];
@@ -41,11 +41,11 @@ class User extends Entity implements UserInterface {
 		return $this->authorization->canResult($this, $action, $resource);
 	}
 
-	public function applyScope(string $action, $resource) {
+	public function applyScope(string $action, mixed $resource, mixed ...$optionalArgs): mixed {
 		try {
 			return $this->authorization->applyScope($this, $action, $resource);
 		} catch (MissingPolicyException $e) {
-			if (!($resource instanceof Query)) {
+			if (!($resource instanceof \Cake\ORM\Query\SelectQuery)) {
 				throw $e;
 			}
 
@@ -57,11 +57,11 @@ class User extends Entity implements UserInterface {
 		}
 	}
 
-	public function getIdentifier() {
+	public function getIdentifier(): int {
 		return $this->id;
 	}
 
-	public function getOriginalData() {
+	public function getOriginalData(): \ArrayAccess {
 		return $this;
 	}
 

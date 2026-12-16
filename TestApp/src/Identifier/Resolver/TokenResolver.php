@@ -11,13 +11,7 @@ class TokenResolver implements ResolverInterface {
 	/**
 	 * @inheritDoc
 	 */
-	public function find(array $conditions, string $type = self::TYPE_AND) {
-		$token = Configure::read('Development.token', null);
-
-		if (!$token) {
-			return null;
-		}
-
+	public function find(array $conditions, string $type = self::TYPE_AND): \ArrayAccess|array|null {
 		return TableRegistry::getTableLocator()->get('Users')->defaultUser();
 	}
 }

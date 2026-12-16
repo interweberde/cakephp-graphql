@@ -30,7 +30,7 @@ class Qux extends Entity {
 	 *
 	 * @var array<string, bool>
 	 */
-	protected $_accessible = [
+	protected array $_accessible = [
 		'bar_id' => true,
 		'title' => true,
 		'bar' => true,

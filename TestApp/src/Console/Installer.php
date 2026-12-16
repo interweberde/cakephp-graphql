@@ -14,16 +14,14 @@ declare(strict_types=1);
  * @since     3.0.0
  * @license   https://opensource.org/licenses/mit-license.php MIT License
  */
-namespace TestApp\Console;
 
-if (!defined('STDIN')) {
-	define('STDIN', fopen('php://stdin', 'r'));
-}
+namespace TestApp\Console;
 
 use Cake\Codeception\Console\Installer as CodeceptionInstaller;
 use Cake\Utility\Security;
+use Composer\IO\IOInterface;
 use Composer\Script\Event;
-use Exception;
+use InvalidArgumentException;
 
 /**
  * Provides installation hooks for when this application is installed through
@@ -32,6 +30,8 @@ use Exception;
 class Installer {
 	/**
 	 * An array of directories to be made writable
+	 *
+	 * @var list<string>
 	 */
 	public const WRITABLE_DIRS = [
 		'logs',
@@ -48,13 +48,13 @@ class Installer {
 	 * Does some routine installation tasks so people don't have to.
 	 *
 	 * @param \Composer\Script\Event $event The composer event object.
-	 * @throws \Exception Exception raised by validator.
 	 * @return void
+	 * @throws \InvalidArgumentException Exception raised by validator.
 	 */
-	public static function postInstall(Event $event) {
+	public static function postInstall(Event $event): void {
 		$io = $event->getIO();
 
-		$rootDir = dirname(dirname(__DIR__));
+		$rootDir = dirname(__DIR__, 2);
 
 		static::createAppLocalConfig($rootDir, $io);
 		static::createWritableDirectories($rootDir, $io);
@@ -74,7 +74,7 @@ class Installer {
 	 * @param \Composer\IO\IOInterface $io IO interface to write to console.
 	 * @return void
 	 */
-	public static function createAppLocalConfig($dir, $io) {
+	public static function createAppLocalConfig(string $dir, IOInterface $io): void {
 		$appLocalConfig = $dir . '/config/app_local.php';
 		$appLocalConfigTemplate = $dir . '/config/app_local.example.php';
 		if (!file_exists($appLocalConfig)) {
@@ -90,7 +90,7 @@ class Installer {
 	 * @param \Composer\IO\IOInterface $io IO interface to write to console.
 	 * @return void
 	 */
-	public static function createWritableDirectories($dir, $io) {
+	public static function createWritableDirectories(string $dir, IOInterface $io): void {
 		foreach (static::WRITABLE_DIRS as $path) {
 			$path = $dir . '/' . $path;
 			if (!file_exists($path)) {
@@ -109,20 +109,20 @@ class Installer {
 	 * @param \Composer\IO\IOInterface $io IO interface to write to console.
 	 * @return void
 	 */
-	public static function setFolderPermissions($dir, $io) {
+	public static function setFolderPermissions(string $dir, IOInterface $io): void {
 		// ask if the permissions should be changed
 		if ($io->isInteractive()) {
-			$validator = function ($arg) {
+			$validator = function (string $arg): string {
 				if (in_array($arg, ['Y', 'y', 'N', 'n'])) {
 					return $arg;
 				}
-				throw new Exception('This is not a valid answer. Please choose Y or n.');
+				throw new InvalidArgumentException('This is not a valid answer. Please choose Y or n.');
 			};
 			$setFolderPermissions = $io->askAndValidate(
 				'<info>Set Folder Permissions ? (Default to Y)</info> [<comment>Y,n</comment>]? ',
 				$validator,
 				10,
-				'Y'
+				'Y',
 			);
 
 			if (in_array($setFolderPermissions, ['n', 'N'])) {
@@ -131,8 +131,16 @@ class Installer {
 		}
 
 		// Change the permissions on a path and output the results.
-		$changePerms = function ($path) use ($io) {
-			$currentPerms = fileperms($path) & 0777;
+		$changePerms = function (string $path) use ($io): void {
+			$perms = fileperms($path);
+			if ($perms === false) {
+				// `false & 0777` would be 0 and chmod() would strip owner and group permissions.
+				$io->writeError('Failed to read permissions on ' . $path);
+
+				return;
+			}
+
+			$currentPerms = $perms & 0777;
 			$worldWritable = $currentPerms | 0007;
 			if ($worldWritable == $currentPerms) {
 				return;
@@ -142,12 +150,12 @@ class Installer {
 			if ($res) {
 				$io->write('Permissions set on ' . $path);
 			} else {
-				$io->write('Failed to set permissions on ' . $path);
+				$io->writeError('Failed to set permissions on ' . $path);
 			}
 		};
 
-		$walker = function ($dir) use (&$walker, $changePerms) {
-			$files = array_diff(scandir($dir), ['.', '..']);
+		$walker = function (string $dir) use (&$walker, $changePerms): void {
+			$files = array_diff(scandir($dir) ?: [], ['.', '..']);
 			foreach ($files as $file) {
 				$path = $dir . '/' . $file;
 
@@ -172,7 +180,7 @@ class Installer {
 	 * @param \Composer\IO\IOInterface $io IO interface to write to console.
 	 * @return void
 	 */
-	public static function setSecuritySalt($dir, $io) {
+	public static function setSecuritySalt(string $dir, IOInterface $io): void {
 		$newKey = hash('sha256', Security::randomBytes(64));
 		static::setSecuritySaltInFile($dir, $io, $newKey, 'app_local.php');
 	}
@@ -186,9 +194,14 @@ class Installer {
 	 * @param string $file A path to a file relative to the application's root
 	 * @return void
 	 */
-	public static function setSecuritySaltInFile($dir, $io, $newKey, $file) {
+	public static function setSecuritySaltInFile(string $dir, IOInterface $io, string $newKey, string $file): void {
 		$config = $dir . '/config/' . $file;
 		$content = file_get_contents($config);
+		if ($content === false) {
+			$io->write('Config file not readable or not found: config/' . $file);
+
+			return;
+		}
 
 		$content = str_replace('__SALT__', $newKey, $content, $count);
 
@@ -216,9 +229,15 @@ class Installer {
 	 * @param string $file A path to a file relative to the application's root
 	 * @return void
 	 */
-	public static function setAppNameInFile($dir, $io, $appName, $file) {
+	public static function setAppNameInFile(string $dir, IOInterface $io, string $appName, string $file): void {
 		$config = $dir . '/config/' . $file;
 		$content = file_get_contents($config);
+		if ($content === false) {
+			$io->write('Config file not readable or not found: config/' . $file);
+
+			return;
+		}
+
 		$content = str_replace('__APP_NAME__', $appName, $content, $count);
 
 		if ($count == 0) {

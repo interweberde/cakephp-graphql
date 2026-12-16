@@ -31,7 +31,7 @@ class Bar extends Entity {
 	 *
 	 * @var array<string, bool>
 	 */
-	protected $_accessible = [
+	protected array $_accessible = [
 		'title' => true,
 		'quxs' => true,
 		'bazs' => true,

@@ -1,8 +1,4 @@
-schema {
-  query: Query
-  mutation: Mutation
-}
-
+"Baz Entity"
 type Baz {
   id: ID!
   title: String!
@@ -10,12 +6,13 @@ type Baz {
   bars: [Bar!]!
 }
 
-"The `FrozenDate` scalar type represents time data, represented as an ISO-8601 encoded UTC date string."
-scalar FrozenDate
+"The `Date` scalar type represents time data, represented as an ISO-8601 encoded UTC date string."
+scalar Date
 
-"The `FrozenTime` scalar type represents time data, represented as an ISO-8601 encoded UTC date string."
-scalar FrozenTime
+"The `CustomDateTime` scalar type represents time data, represented as an ISO-8601 encoded UTC date string."
+scalar CustomDateTime
 
+"BarsBaz Entity"
 type BarsBaz {
   id: ID!
   title: String!
@@ -23,12 +20,14 @@ type BarsBaz {
   baz: Baz!
 }
 
+"Qux Entity"
 type Qux {
   id: ID!
   title: String!
   bar: Bar!
 }
 
+"Foo Entity"
 type Foo {
   depSimple: String
   depField: String!
@@ -41,11 +40,12 @@ type Foo {
   float: Float
   int: Int
   str: String
-  date: FrozenDate
-  datetime: FrozenTime
+  date: Date
+  datetime: CustomDateTime
   bazs: [Baz!]!
 }
 
+"Bar Entity"
 type Bar {
   id: ID!
   title: String!
@@ -72,22 +72,44 @@ input FoosFilterInput {
 }
 
 input IdMatcherInput {
-  id: ID!
+  eq: ID = null
+  neq: ID = null
+  in: [ID!] = null
+  nin: [ID!] = null
+  null: Boolean = null
 }
 
 input BooleanMatcherInput {
+  "Match if Entry equals boolean"
   eq: Boolean!
 }
 
 input DateMatcherInput {
+  "Match if Entry equals DateTime"
   eq: DateTime = null
+
+  "Match if Entry does not equal DateTime"
   neq: DateTime = null
+
+  "Match if Entry is in list"
   in: [DateTime!] = null
+
+  "Match if Entry is not in list"
   nin: [DateTime!] = null
+
+  "Match if Entry is less or equal than DateTime"
   lte: DateTime = null
+
+  "Match if Entry is greater or equal than DateTime"
   gte: DateTime = null
+
+  "Match if Entry is less than DateTime"
   lt: DateTime = null
+
+  "Match if Entry is greater than DateTime"
   gt: DateTime = null
+
+  "Match if Entry is null"
   null: Boolean = null
 }
 
@@ -95,49 +117,104 @@ input DateMatcherInput {
 scalar DateTime
 
 input FloatMatcherInput {
+  "Match if Entry equals float"
   eq: Float = null
+
+  "Match if Entry does not equal float"
   neq: Float = null
+
+  "Match if Entry is in list"
   in: [Float!] = null
+
+  "Match if Entry is not in list"
   nin: [Float!] = null
+
+  "Match if Entry is less or equal than float"
   lte: Float = null
+
+  "Match if Entry is greater or equal than float"
   gte: Float = null
+
+  "Match if Entry is less than float"
   lt: Float = null
+
+  "Match if Entry is greater than float"
   gt: Float = null
   null: Boolean = null
 }
 
 input IntMatcherInput {
+  "Match if Entry equals int"
   eq: Int = null
+
+  "Match if Entry does not equal int"
   neq: Int = null
+
+  "Match if Entry is in list"
   in: [Int!] = null
+
+  "Match if Entry is not in list"
   nin: [Int!] = null
+
+  "Match if Entry is less or equal than int"
   lte: Int = null
+
+  "Match if Entry is greater or equal than int"
   gte: Int = null
+
+  "Match if Entry is less than int"
   lt: Int = null
+
+  "Match if Entry is greater than int"
   gt: Int = null
   null: Boolean = null
 }
 
 input StringMatcherInput {
+  "Match if Entry equals string"
   eq: String = null
+
+  "Match if Entry does not equal string"
   neq: String = null
+
+  "Match if Entry is in list"
   in: [String!] = null
+
+  "Match if Entry is not in list"
   nin: [String!] = null
+
+  "Match if Entry starts with string"
   startsWith: String = null
+
+  "Match if Entry ends with string"
   endsWith: String = null
+
+  "Match if Entry contains string"
   contains: String = null
   null: Boolean = null
 }
 
 input FoosSorterInput {
-  fields: [FooSorterFields!]!
+  fields: [FoosSortFieldInput!]!
 }
 
-enum FooSorterFields {
-  DATE_ASC
-  DATE_DESC
-  ID_ASC
-  ID_DESC
+input FoosSortFieldInput {
+  field: FoosSorterFields!
+  direction: Direction!
+}
+
+enum FoosSorterFields {
+  FOO_ID
+  FOO_DATE
+  FOO_DATETIME
+  FOO_FLOAT
+  FOO_INT
+  FOO_STR
+}
+
+enum Direction {
+  ASC
+  DESC
 }
 
 type PorpaginasResult_Foo {
@@ -155,8 +232,8 @@ type Mutation {
 
 input CreateFoo {
   bool: Boolean = null
-  date: FrozenDate = null
-  datetime: FrozenTime = null
+  date: Date = null
+  datetime: CustomDateTime = null
   float: Float = null
   int: Int = null
   str: String = null
@@ -165,9 +242,14 @@ input CreateFoo {
 input UpdateFoo {
   id: ID!
   bool: Boolean = null
-  date: FrozenDate = null
-  datetime: FrozenTime = null
+  date: Date = null
+  datetime: CustomDateTime = null
   float: Float = null
   int: Int = null
   str: String = null
+}
+
+type Subscription {
+  "A placeholder query used by thecodingmachine/graphqlite when there are no declared subscriptions."
+  dummySubscription: String
 }

@@ -28,7 +28,7 @@ class FoosController extends BaseController {
 		User $identity,
 		ID $id
 	): Foo {
-		return $this->_fetchEntityByPK($resolveInfo, $identity, $id);
+		return $this->dataHandler->fetchEntityByPK($resolveInfo, $identity, $id);
 	}
 
 	/**
@@ -47,7 +47,7 @@ class FoosController extends BaseController {
 		?FoosFilter $filter,
 		?FoosSorter $sorter
 	): CakeORMPaginationResult {
-		return $this->_fetchEntities($resolveInfo, $identity, $filter, $sorter);
+		return $this->dataHandler->fetchEntities($resolveInfo, $identity, $filter, $sorter);
 	}
 
 	#[Mutation]
@@ -58,7 +58,7 @@ class FoosController extends BaseController {
 		#[UseInputType(inputType: 'CreateFoo')]
 		Foo $foo
 	): Foo {
-		return $this->_createEntity($resolveInfo, $identity, $foo);
+		return $this->dataHandler->createEntity($resolveInfo, $identity, $foo);
 	}
 
 	#[Mutation]
@@ -69,7 +69,7 @@ class FoosController extends BaseController {
 		#[UseInputType(inputType: 'UpdateFoo')]
 		Foo $foo
 	): Foo {
-		return $this->_updateEntity($resolveInfo, $identity, $foo);
+		return $this->dataHandler->updateEntity($resolveInfo, $identity, $foo);
 	}
 
 	#[Mutation]
@@ -78,6 +78,6 @@ class FoosController extends BaseController {
 		User $identity,
 		ID $id
 	): bool {
-		return $this->_deleteEntity($identity, 'id', $id);
+		return $this->dataHandler->deleteEntity($identity, 'id', $id);
 	}
 }

@@ -9,7 +9,7 @@ use Interweber\GraphQL\Test\TestCase\GraphQLTestTrait;
 class GraphqlControllerTest extends TestCase {
 	use GraphQLTestTrait;
 
-	protected $fixtures = ['app.Foos', 'app.Users'];
+	protected array $fixtures = ['app.Foos', 'app.Users'];
 
 	public function testGraphQlAPiAvailable() {
 		// language=GraphQL
@@ -54,7 +54,7 @@ class GraphqlControllerTest extends TestCase {
 		// language=GraphQL
 		$query = "
 			query {
-				foos(filter: { id: { id: 1 } }) {
+				foos(filter: { id: { eq: 1 } }) {
 					count
 					items {
 						id
@@ -124,7 +124,7 @@ class GraphqlControllerTest extends TestCase {
 		// language=GraphQL
 		$query = "
 			query {
-				foos(filter: { date: { null: false } }, sorter: { fields: [DATE_ASC] }) {
+				foos(filter: { date: { null: false } }, sorter: { fields: [{ field: FOO_DATE, direction: ASC }] }) {
 					count
 					items {
 						date
@@ -140,7 +140,7 @@ class GraphqlControllerTest extends TestCase {
 		// language=GraphQL
 		$query = "
 			query {
-				foos(sorter: { fields: [DATE_DESC] }) {
+				foos(sorter: { fields: [{ field: FOO_DATE, direction: DESC }] }) {
 					count
 					items {
 						date

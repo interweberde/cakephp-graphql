@@ -14,8 +14,8 @@ use TheCodingMachine\GraphQLite\Annotations\Type;
  *
  * @property int $id
  * @property bool $foo_bool
- * @property \Cake\I18n\FrozenDate $foo_date
- * @property \Cake\I18n\FrozenTime $foo_datetime
+ * @property \Cake\I18n\Date $foo_date
+ * @property \Cake\I18n\DateTime $foo_datetime
  * @property float $foo_float
  * @property int $foo_int
  * @property string $foo_str
@@ -28,8 +28,8 @@ use TheCodingMachine\GraphQLite\Annotations\Type;
 #[MagicField(name: 'float', phpType: 'float|null', sourceName: 'foo_float')]
 #[MagicField(name: 'int', phpType: 'int|null', sourceName: 'foo_int')]
 #[MagicField(name: 'str', phpType: 'string|null', sourceName: 'foo_str')]
-#[MagicField(name: 'date', phpType: '\Cake\I18n\FrozenDate|null', sourceName: 'foo_date')]
-#[MagicField(name: 'datetime', phpType: '\Cake\I18n\FrozenTime|null', sourceName: 'foo_datetime')]
+#[MagicField(name: 'date', phpType: '\Cake\I18n\Date|null', sourceName: 'foo_date')]
+#[MagicField(name: 'datetime', phpType: '\Cake\I18n\DateTime|null', sourceName: 'foo_datetime')]
 #[MagicField(name: 'bazs', phpType: '\TestApp\Model\Entity\Baz[]')]
 class Foo extends Entity {
 	/**
@@ -41,7 +41,7 @@ class Foo extends Entity {
 	 *
 	 * @var array<string, bool>
 	 */
-	protected $_accessible = [
+	protected array $_accessible = [
 		'foo_bool' => true,
 		'foo_date' => true,
 		'foo_datetime' => true,
@@ -53,34 +53,43 @@ class Foo extends Entity {
 
 	#[Field]
 	#[FieldDependencies(dependencies: ['foo_str'])]
-	public function depSimple(): string|null {
+	public function depSimple(): ?string {
 		return $this->foo_str;
 	}
 
 	#[Field]
-	#[FieldDependencies(dependencies: ['Bazs.Bars.Quxs.title'])]
-	public function depField(): string {
-		return $this->bazs[0]?->bars[0]?->quxs[0]->title;
+	#[FieldDependencies(dependencies: ['Bazs.Bars.Quxs' => ['title']])]
+	public function depField(): ?string {
+		return $this->bazs[0]?->bars[0]?->quxs[0]?->title;
 	}
 
 	#[Field]
-	#[FieldDependencies(dependencies: ['Bazs.Bars.Quxs.title'])]
-	public function depFieldForce(): bool {
-		return (bool) $this->bazs[0]?->bars[0]?->quxs[0]->id;
+	#[FieldDependencies(dependencies: ['Bazs.Bars.Quxs' => ['title']])]
+	public function depFieldForce(): ?bool {
+		// id is set as a forced field in the Quxs table and should be available when not explicitly selected
+		return (bool) $this->bazs[0]?->bars[0]?->quxs[0]?->id;
 	}
 
 	#[Field]
 	#[FieldDependencies(dependencies: ['Bazs.Bars.Quxs' => ['id', 'title']])]
-	public function depFieldSelect(): string {
-		$qux = $this->bazs[0]?->bars[0]?->quxs[0];
+	public function depFieldSelect(): ?string {
+		$qux = $this->bazs[0]?->bars[0]?->quxs[0] ?? null;
+
+		if (!$qux) {
+			return null;
+		}
 
 		return sprintf('%s: %s', $qux->id, $qux->title);
 	}
 
 	#[Field]
 	#[FieldDependencies(dependencies: ['Bazs.Bars.Quxs.*'])]
-	public function depFieldAsterisk(): string {
+	public function depFieldAsterisk(): ?string {
 		$qux = $this->bazs[0]?->bars[0]?->quxs[0];
+
+		if (!$qux) {
+			return null;
+		}
 
 		return sprintf('%s: %s', $qux->id, $qux->title);
 	}

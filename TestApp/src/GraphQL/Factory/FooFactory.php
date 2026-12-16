@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace TestApp\GraphQL\Factory;
 
-use Cake\I18n\FrozenDate;
-use Cake\I18n\FrozenTime;
 use Interweber\GraphQL\Factory\BaseFactory;
 use TestApp\Model\Entity\Foo;
 use TestApp\Model\Table\FoosTable;
@@ -15,13 +13,13 @@ use TheCodingMachine\GraphQLite\Types\ID;
  * @template-extends BaseFactory<FoosTable>
  */
 class FooFactory extends BaseFactory {
-	protected $defaultTable = FoosTable::class;
+	protected ?string $defaultTable = FoosTable::class;
 
 	#[Factory(name: 'CreateFoo', default: true)]
 	public function create(
 		?bool $bool,
-		?FrozenDate $date,
-		?FrozenTime $datetime,
+		?\Cake\I18n\Date $date,
+		?\Cake\I18n\DateTime $datetime,
 		?float $float,
 		?int $int,
 		?string $str
@@ -40,8 +38,8 @@ class FooFactory extends BaseFactory {
 	public function update(
 		ID $id,
 		?bool $bool,
-		?FrozenDate $date,
-		?FrozenTime $datetime,
+		?\Cake\I18n\Date $date,
+		?\Cake\I18n\DateTime $datetime,
 		?float $float,
 		?int $int,
 		?string $str

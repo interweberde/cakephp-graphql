@@ -9,7 +9,7 @@ use Interweber\GraphQL\Test\TestCase\GraphQLTestTrait;
 class FloatMatcherTest extends TestCase {
 	use GraphQLTestTrait;
 
-	protected $fixtures = ['app.Foos', 'app.Users'];
+	protected array $fixtures = ['app.Foos', 'app.Users'];
 
 	protected function send(array $matcher, bool $allItems = false): mixed {
 		// language=GraphQL

@@ -5,7 +5,7 @@ namespace TestApp\Services;
 
 use Authentication\AuthenticationService;
 use Authentication\AuthenticationServiceInterface;
-use Cake\Core\Configure;
+use Authentication\Identifier\IdentifierFactory;
 use Psr\Http\Message\ServerRequestInterface;
 use TestApp\Identifier\Resolver\TokenResolver;
 
@@ -13,15 +13,15 @@ class AuthenticationServiceProvider implements \Authentication\AuthenticationSer
 	public function getAuthenticationService(ServerRequestInterface $request): AuthenticationServiceInterface {
 		$service = new AuthenticationService();
 
+		$identifier = IdentifierFactory::create('Authentication.Token', [
+			'resolver' => [
+				'className' => TokenResolver::class,
+			],
+		],);
+
 		$service->loadAuthenticator('Authentication.Token', [
-			'header' => Configure::read('Authentication.tokenHeader', 'Authorization'),
-			'identifier' => [
-				'Authentication.Token' =>[
-					'resolver' => [
-						'className' => TokenResolver::class,
-					],
-				],
-			]
+			'header' => 'Authorization',
+			'identifier' => $identifier,
 		]);
 
 		$service->loadAuthenticator('Authentication.Session');

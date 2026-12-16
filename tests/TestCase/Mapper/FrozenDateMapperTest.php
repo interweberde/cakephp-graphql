@@ -9,7 +9,7 @@ use Interweber\GraphQL\Test\TestCase\GraphQLTestTrait;
 class FrozenDateMapperTest extends TestCase {
 	use GraphQLTestTrait;
 
-	protected $fixtures = ['app.Users', 'app.Foos'];
+	protected array $fixtures = ['app.Users', 'app.Foos'];
 
 	public function testCreateDate() {
 		//language=GraphQL

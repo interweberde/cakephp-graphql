@@ -4,20 +4,28 @@ declare(strict_types=1);
 namespace Interweber\GraphQL\Test\TestCase;
 
 use Cake\TestSuite\IntegrationTestTrait;
+use TestApp\Model\Table\UsersTable;
 
 trait GraphQLTestTrait {
 	use IntegrationTestTrait;
 
+	protected UsersTable $Users;
+
+	protected function setUp(): void {
+		parent::setUp();
+
+		$this->Users = $this->fetchTable('Users');
+	}
+
 	protected function prepareRequest() {
-		$Users = $this->getTableLocator()->get('Users');
 		try {
-			$user = $Users->get(1);
+			$user = $this->Users->get(1);
 		} catch (\Throwable $e) {
 			throw new \Exception('User not found. Ensure that fixture "app.Users" is loaded.');
 		}
 
 		if ($user->isNew()) {
-			$Users->saveOrFail($user);
+			$this->Users->saveOrFail($user);
 		}
 
 		$this->session([

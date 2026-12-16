@@ -9,7 +9,7 @@ use Interweber\GraphQL\Test\TestCase\GraphQLTestTrait;
 class BooleanMatcherTest extends TestCase {
 	use GraphQLTestTrait;
 
-	protected $fixtures = ['app.Foos', 'app.Users'];
+	protected array $fixtures = ['app.Foos', 'app.Users'];
 
 	protected function send(bool $b): array {
 		// language=GraphQL

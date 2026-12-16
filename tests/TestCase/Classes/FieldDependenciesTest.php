@@ -9,7 +9,7 @@ use Interweber\GraphQL\Test\TestCase\GraphQLTestTrait;
 class FieldDependenciesTest extends TestCase {
 	use GraphQLTestTrait;
 
-	protected $fixtures = ['app.Users', 'app.Foos', 'app.Bazs', 'app.Bars', 'app.BarsBazs', 'app.Quxs'];
+	protected array $fixtures = ['app.Users', 'app.Foos', 'app.Bazs', 'app.Bars', 'app.BarsBazs', 'app.Quxs'];
 
 	public function testSimpleDependencyResolution() {
 		// language=GraphQL

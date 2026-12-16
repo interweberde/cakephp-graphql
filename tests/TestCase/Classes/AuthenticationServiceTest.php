@@ -9,7 +9,7 @@ use Interweber\GraphQL\Test\TestCase\GraphQLTestTrait;
 class AuthenticationServiceTest extends TestCase {
 	use GraphQLTestTrait;
 
-	protected $fixtures = ['app.Users'];
+	protected array $fixtures = ['app.Users'];
 
 	public function testInjectIdentity() {
 		//language=GraphQL

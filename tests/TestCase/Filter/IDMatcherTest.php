@@ -9,13 +9,13 @@ use Interweber\GraphQL\Test\TestCase\GraphQLTestTrait;
 class IDMatcherTest extends TestCase {
 	use GraphQLTestTrait;
 
-	protected $fixtures = ['app.Foos', 'app.Bazs', 'app.Users'];
+	protected array $fixtures = ['app.Foos', 'app.Bazs', 'app.Users'];
 
 	public function testEquals() {
 		// language=GraphQL
 		$query = "
 			query {
-				foos(filter: { id: { id: 1 } }) {
+				foos(filter: { id: { eq: 1 } }) {
 					count
 					items {
 						id
@@ -35,7 +35,7 @@ class IDMatcherTest extends TestCase {
 		// language=GraphQL
 		$query = "
 			query {
-				foos(filter: { baz_id: { id: 1 } }) {
+				foos(filter: { baz_id: { eq: 1 } }) {
 					count
 					items {
 						id
