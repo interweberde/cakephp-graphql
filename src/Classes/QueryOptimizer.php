@@ -17,6 +17,7 @@ use Cake\Utility\Hash;
 use Cake\Utility\Inflector;
 use GraphQL\Type\Definition\OutputType;
 use GraphQL\Type\Definition\ResolveInfo;
+use GraphQL\Type\Definition\Type;
 use GraphQL\Type\Definition\WrappingType;
 use Interweber\GraphQL\Annotation\FieldDependencies;
 use ReflectionClass;
@@ -369,14 +370,19 @@ class QueryOptimizer {
 
 		$fields = static::_generateFields($_fields, $Model, $lookupTypes);
 
+		if ($Model instanceof VirtualFieldsTableInterface) {
+			$virtualFields = $Model->getVirtualFields();
+		} else {
+			$virtualFields = [];
+		}
+
 		foreach ($fields as $field => $value) {
 			if (is_array($value)) {
 				$contain[$field] = array_merge_recursive($contain[$field] ?? [], $value);
 				continue;
 			}
 
-			/** @var callable|null $virtualField */
-			$virtualField = $Model->virtualFields[$field] ?? false;
+			$virtualField = $virtualFields[$field] ?? false;
 			if ($virtualField) {
 				$select[$field] = '__virtual_field__';
 				continue;
@@ -468,17 +474,18 @@ class QueryOptimizer {
 	 * @param array $select
 	 * @param Table $Model
 	 * @param SelectQuery $query
-	 * @return mixed
+	 * @return array
 	 * @throws \RuntimeException
 	 */
-	protected static function _applyVirtualFields(array $select, Table $Model, SelectQuery $query): mixed {
+	protected static function _applyVirtualFields(array $select, Table $Model, SelectQuery $query): array {
+		$virtualFields = $Model instanceof VirtualFieldsTableInterface ? $Model->getVirtualFields() : [];
+
 		foreach ($select as $field => $value) {
 			if ($value !== '__virtual_field__') {
 				continue;
 			}
 
-			/** @var callable|null $virtualField */
-			$virtualField = $Model->virtualFields[$field] ?? false;
+			$virtualField = $virtualFields[$field] ?? false;
 			if (!$virtualField) {
 				throw new \RuntimeException('could not resolve virtual Field: ' . $field);
 			}
@@ -615,7 +622,9 @@ class QueryOptimizer {
 					$fields = static::checkAndAddSelect($fields, $forceField);
 				}
 
-				$virtualFields = $AssocModel->virtualFields ?? [];
+				$virtualFields = $AssocModel instanceof VirtualFieldsTableInterface
+					? $AssocModel->getVirtualFields()
+					: [];
 				foreach ($value['fields'] ?? [] as $field) {
 					$field = str_replace($AssocModel->getAlias() . '.', '', $field);
 					/** @var callable|null $virtualField */
