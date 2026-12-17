@@ -25,7 +25,7 @@ class MockAuthorizationService implements AuthorizationServiceInterface {
 		throw new NotImplementedException();
 	}
 
-	public function skipAuthorization(): void {
+	public function skipAuthorization() {
 		throw new NotImplementedException();
 	}
 }
