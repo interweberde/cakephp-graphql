@@ -44,10 +44,9 @@ class CakeORMPaginationPage implements PaginationPage {
 		$this->page = $page;
 		$this->limit = $limit;
 		$this->total = $total;
-		$this->mapResults = $mapResults;
 
-		if ($this->mapResults) {
-			$this->resultSet = $this->resultSet->map($this->mapResults);
+		if ($mapResults) {
+			$this->resultSet = $this->resultSet->map($mapResults);
 		}
 	}
 
