@@ -26,7 +26,7 @@ class GraphqlCommand extends BakeCommand {
 	public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser {
 		$parser = $this->_setCommonOptions($parser);
 		$parser->setDescription(
-			sprintf('Bake GraphQL class files.'),
+			'Bake GraphQL class files.',
 		)->addArgument('name', [
 			'help' => 'Name of the entity to bake for. Can use Plugin.name to bake files into plugins.',
 		])->addOption('no-test', [
