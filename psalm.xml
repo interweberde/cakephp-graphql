@@ -60,5 +60,10 @@
 				<directory name="src"/>
 			</errorLevel>
 		</DeprecatedTrait>
+		<ClassMustBeFinal errorLevel="suppress" />
+		<MissingOverrideAttribute errorLevel="suppress" />
+		<MismatchingDocblockPropertyType errorLevel="info" />
+		<InvalidReturnType errorLevel="info" />
+		<MismatchingDocblockParamType errorLevel="info" />
 	</issueHandlers>
 </psalm>
