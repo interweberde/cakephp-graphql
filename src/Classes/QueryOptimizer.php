@@ -542,18 +542,17 @@ class QueryOptimizer {
 	 * @return array
 	 * @throws \RuntimeException
 	 */
-	protected static function _getModelFieldsAndContainCached(ResolveInfo|array $info, Table $Model, bool $pagination, SelectQuery $query): array {
-		$lookupTypes = [$Model->getEntityClass()];
+	protected static function _getModelFieldsAndContainCached(ResolveInfo $info, Table $Model, bool $pagination, SelectQuery $query): array {
+		$lookupTypes = array_unique(
+			array_filter(
+				[
+					$Model->getEntityClass(),
+					static::getLookupClass($info->returnType),
+				]
+			)
+		);
 
-		if ($info instanceof ResolveInfo) {
-			$_fields = $info->getFieldSelection(6);
-
-			$lookupTypes[] = static::getLookupClass($info->returnType);
-		} else {
-			$_fields = $info;
-		}
-
-		$lookupTypes = array_unique(array_filter($lookupTypes));
+		$_fields = $info->getFieldSelection(6);
 
 		$key = 'cake-query-fields-' . static::_escapeCacheKey($Model->getEntityClass()) . '-' . hash('xxh128', serialize($_fields));
 		['select' => $select, 'contain' => $contain] = Cache::remember($key, fn () => static::_getModelFieldsAndContain($_fields, $Model, $lookupTypes, $pagination), 'graphql');
@@ -573,14 +572,14 @@ class QueryOptimizer {
 	}
 
 	/**
-	 * @param ResolveInfo|array $info
+	 * @param ResolveInfo $info
 	 * @param SelectQuery $query
 	 * @param callable(string $scope, SelectQuery $query): SelectQuery $applyScope
 	 * @param array $authorizationScopes
 	 * @param bool $pagination
 	 * @return array
 	 */
-	protected static function getRequestedQueryFields(ResolveInfo|array $info, SelectQuery $query, callable $applyScope, array $authorizationScopes, bool $pagination = false): array {
+	protected static function getRequestedQueryFields(ResolveInfo $info, SelectQuery $query, callable $applyScope, array $authorizationScopes, bool $pagination = false): array {
 		/** @var \Cake\ORM\Table $Model */
 		$Model = FactoryLocator::get('Table')->get($query->getRepository()->getRegistryAlias());
 
