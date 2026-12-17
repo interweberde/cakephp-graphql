@@ -6,25 +6,26 @@ namespace Interweber\GraphQL\Handler;
 use Cake\ORM\TableRegistry;
 
 /**
- * @template T of \Cake\ORM\Table
- * @template E of \Cake\ORM\Entity
+ * @template TTable of \Cake\ORM\Table
+ * @template TEntity of \Cake\ORM\Entity
  */
 class DataHandler {
 	/**
-	 * @var T
+	 * @var TTable
 	 */
 	protected \Cake\ORM\Table $model;
 
 	/**
-	 * @param T|class-string<T> $model
+	 * @param TTable|class-string<TTable> $model
 	 */
-	public function __construct($model) {
+	public function __construct(string|\Cake\ORM\Table $model) {
 		if ($model instanceof \Cake\ORM\Table) {
 			$this->model = $model;
 
 			return;
 		}
 
+		/** @var TTable $table */
 		$table = TableRegistry::getTableLocator()->get($model);
 		$this->model = $table;
 	}

@@ -6,7 +6,6 @@ namespace Interweber\GraphQL\Handler;
 use Authorization\AuthorizationServiceInterface;
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Behavior\TranslateBehavior;
-use Cake\ORM\Entity as E;
 use GraphQL\Type\Definition\ResolveInfo;
 use Interweber\GraphQL\Classes\CakeORMPaginationResult;
 use Interweber\GraphQL\Classes\QueryOptimizer;
@@ -17,13 +16,13 @@ use Interweber\GraphQL\Sorter\Sorter;
 use TheCodingMachine\GraphQLite\Types\ID;
 
 /**
- * @template T of \Cake\ORM\Table
- * @template E of \Cake\ORM\Entity
- * @template-extends DataHandler<T, E>
+ * @template TTable of \Cake\ORM\Table
+ * @template TEntity of \Cake\ORM\Entity
+ * @template-extends DataHandler<TTable, TEntity>
  */
 class AuthenticationServiceDataHandler extends DataHandler {
 	/**
-	 * @param T|class-string<T> $model
+	 * @param TTable|class-string<TTable> $model
 	 * @param AuthorizationServiceInterface $authorizationService
 	 */
 	public function __construct($model, protected readonly AuthorizationServiceInterface $authorizationService) {
@@ -38,7 +37,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 	 * @param array<string, string>|string $scope see QueryOptimizer::optimizeQuery() $authorizationScopes
 	 * @param string $finder
 	 * @param mixed ...$finderArgs
-	 * @return CakeORMPaginationResult<E>
+	 * @return CakeORMPaginationResult<TEntity>
 	 * @see QueryOptimizer::optimizeQuery()
 	 */
 	public function fetchEntities(
@@ -72,7 +71,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 	 * @param array<string, string>|string $scope
 	 * @param string $finder
 	 * @param mixed ...$finderArgs
-	 * @return E
+	 * @return TEntity
 	 * @throws \Exception
 	 */
 	public function fetchEntity(
@@ -100,7 +99,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 	 * @param array<string, string>|string $scope
 	 * @param string $finder
 	 * @param mixed ...$finderArgs
-	 * @return E
+	 * @return TEntity
 	 * @throws \Exception
 	 */
 	public function fetchEntityByPK(
@@ -128,7 +127,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 	 * @param array<string, string>|string $scope
 	 * @param string $finder
 	 * @param mixed ...$finderArgs
-	 * @return E
+	 * @return TEntity
 	 */
 	public function fetchEntityByField(
 		?ResolveInfo $resolveInfo,
@@ -147,7 +146,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 			$query = QueryOptimizer::optimizeQueryWithOptionalUser($query, $resolveInfo, $this->authorizationService, $user, $scope);
 		}
 
-		/** @var E $entity */
+		/** @var TEntity $entity */
 		$entity = $query->firstOrFail();
 
 		return $entity;
@@ -160,7 +159,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 	 * @param string $fetchScope
 	 * @param string $finder
 	 * @param mixed ...$finderArgs
-	 * @return E
+	 * @return TEntity
 	 * @throws ForbiddenException
 	 */
 	public function createEntity(
@@ -187,7 +186,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 	 * @param string $fetchScope
 	 * @param string $finder
 	 * @param mixed ...$finderArgs
-	 * @return E
+	 * @return TEntity
 	 * @throws ForbiddenException
 	 */
 	public function updateEntity(

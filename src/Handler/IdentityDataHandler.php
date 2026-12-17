@@ -5,7 +5,6 @@ namespace Interweber\GraphQL\Handler;
 
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Behavior\TranslateBehavior;
-use Cake\ORM\Entity as E;
 use GraphQL\Type\Definition\ResolveInfo;
 use Interweber\GraphQL\Classes\CakeORMPaginationResult;
 use Interweber\GraphQL\Classes\QueryOptimizer;
@@ -16,13 +15,13 @@ use Interweber\GraphQL\Sorter\Sorter;
 use TheCodingMachine\GraphQLite\Types\ID;
 
 /**
- * @template T of \Cake\ORM\Table
- * @template E of \Cake\ORM\Entity
- * @template-extends DataHandler<T, E>
+ * @template TTable of \Cake\ORM\Table
+ * @template TEntity of \Cake\ORM\Entity
+ * @template-extends DataHandler<TTable, TEntity>
  */
 class IdentityDataHandler extends DataHandler {
 	/**
-	 * @param T|class-string<T> $model
+	 * @param TTable|class-string<TTable> $model
 	 */
 	public function __construct($model) {
 		parent::__construct($model);
@@ -34,7 +33,7 @@ class IdentityDataHandler extends DataHandler {
 	 * @param Filter|null $filter
 	 * @param Sorter|null $sorter
 	 * @param string $scope
-	 * @return CakeORMPaginationResult<E>
+	 * @return CakeORMPaginationResult<TEntity>
 	 */
 	public function fetchEntities(
 		ResolveInfo $resolveInfo,
@@ -62,7 +61,7 @@ class IdentityDataHandler extends DataHandler {
 	 * @param UserInterface $user
 	 * @param EntityInterface $entity
 	 * @param string $scope
-	 * @return E
+	 * @return TEntity
 	 * @throws \Exception
 	 */
 	public function fetchEntity(
@@ -86,7 +85,7 @@ class IdentityDataHandler extends DataHandler {
 	 * @param UserInterface $user
 	 * @param mixed $id
 	 * @param string $scope
-	 * @return E
+	 * @return TEntity
 	 * @throws \Exception
 	 */
 	public function fetchEntityByPK(
@@ -110,7 +109,7 @@ class IdentityDataHandler extends DataHandler {
 	 * @param string $field
 	 * @param ID|string|int $id
 	 * @param string $scope
-	 * @return E
+	 * @return TEntity
 	 */
 	public function fetchEntityByField(
 		?ResolveInfo $resolveInfo,
@@ -127,7 +126,7 @@ class IdentityDataHandler extends DataHandler {
 			$query = QueryOptimizer::optimizeQuery($query, $resolveInfo, $user, $scope);
 		}
 
-		/** @var E $entity */
+		/** @var TEntity $entity */
 		$entity = $query->firstOrFail();
 
 		return $entity;
@@ -138,7 +137,7 @@ class IdentityDataHandler extends DataHandler {
 	 * @param UserInterface $user
 	 * @param EntityInterface $entity
 	 * @param string $fetchScope
-	 * @return E
+	 * @return TEntity
 	 * @throws ForbiddenException
 	 */
 	public function createEntity(
@@ -161,7 +160,7 @@ class IdentityDataHandler extends DataHandler {
 	 * @param UserInterface $user
 	 * @param EntityInterface $entity
 	 * @param string $fetchScope
-	 * @return E
+	 * @return TEntity
 	 * @throws ForbiddenException
 	 */
 	public function updateEntity(
