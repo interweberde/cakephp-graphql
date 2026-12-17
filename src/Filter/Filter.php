@@ -33,8 +33,9 @@ class Filter {
 				continue;
 			}
 
-			$expr = $filter;
-			if ($filter instanceof Matcher) {
+			if ($filter instanceof QueryExpression) {
+				$expr = $filter;
+			} elseif ($filter instanceof Matcher) {
 				$expr = $filter->build($q, $filter->aliasField($q, $field, $alias));
 			} elseif ($filter instanceof \Closure) {
 				$res = $filter($q, $q->expr());
@@ -47,9 +48,11 @@ class Filter {
 				} else {
 					throw new InternalErrorException('Invalid Filter return type. Filters have to return values of type Query or ExpressionInterface.');
 				}
+			} else {
+				$expr = null;
 			}
 
-			if (!$expr || !$expr->count()) {
+			if (!$expr || ($expr instanceof QueryExpression && !$expr->count())) {
 				continue;
 			}
 
