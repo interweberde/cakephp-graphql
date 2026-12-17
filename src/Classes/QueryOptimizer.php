@@ -507,8 +507,8 @@ class QueryOptimizer {
 		}
 
 		if (
-				str_starts_with($outputType->name(), 'Porpaginas')
-				&& ($outputType->config['fields'] ?? null) instanceof \Closure
+			str_starts_with($outputType->name(), 'Porpaginas')
+			&& ($outputType->config['fields'] ?? null) instanceof \Closure
 		) {
 			$reflect = new \ReflectionFunction($outputType->config['fields']);
 
@@ -531,7 +531,7 @@ class QueryOptimizer {
 			}
 		}
 
-			return null;
+		return null;
 	}
 
 	/**
