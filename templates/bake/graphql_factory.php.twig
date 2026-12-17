@@ -42,7 +42,7 @@ class {{ entityName }}Factory extends BaseFactory {
 	): {{ entityName }} {
 {% if hasTranslate %}
 		if ($locale) {
-			$this->model->setLocale($locale->value);
+			$this->model->getBehavior('Translate')->setLocale($locale->value);
 		}
 
 {% endif %}
@@ -85,7 +85,7 @@ class {{ entityName }}Factory extends BaseFactory {
 	): {{ entityName }} {
 {% if hasTranslate %}
 		if ($locale) {
-			$this->model->setLocale($locale->value);
+			$this->model->getBehavior('Translate')->setLocale($locale->value);
 		}
 
 {% endif %}

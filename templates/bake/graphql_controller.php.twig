@@ -61,7 +61,7 @@ class {{ modelName }}Controller extends BaseController {
 	): {{ entityName }} {
 {% if hasTranslate %}
 		if ($locale) {
-			$this->model->setLocale($locale->value);
+			$this->model->getBehavior('Translate')->setLocale($locale->value);
 		}
 
 {% endif %}

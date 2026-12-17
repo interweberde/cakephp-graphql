@@ -5,6 +5,7 @@ namespace Interweber\GraphQL\Handler;
 
 use Authorization\AuthorizationServiceInterface;
 use Cake\Datasource\EntityInterface;
+use Cake\ORM\Behavior\TranslateBehavior;
 use Cake\ORM\Entity as E;
 use GraphQL\Type\Definition\ResolveInfo;
 use Interweber\GraphQL\Classes\CakeORMPaginationResult;
@@ -83,7 +84,10 @@ class AuthenticationServiceDataHandler extends DataHandler {
 		mixed ...$finderArgs,
 	) {
 		if ($entity->get('_locale') && $this->model->hasBehavior('Translate')) {
-			$this->model->setLocale($entity->get('_locale'));
+			$behavior = $this->model->getBehavior('Translate');
+			if ($behavior instanceof TranslateBehavior) {
+				$behavior->setLocale($entity->get('_locale'));
+			}
 		}
 
 		return $this->fetchEntityByPK($resolveInfo, $user, $entity->get($this->model->getPrimaryKey()), $scope, $finder, ...$finderArgs);
