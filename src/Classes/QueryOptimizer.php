@@ -497,11 +497,11 @@ class QueryOptimizer {
 	}
 
 	/**
-	 * @param OutputType $outputType
+	 * @param Type $outputType
 	 * @return class-string|null
 	 * @throws \ReflectionException
 	 */
-	protected static function getLookupClass(OutputType $outputType): ?string {
+	protected static function getLookupClass(Type $outputType): ?string {
 		if ($outputType instanceof WrappingType) {
 			$outputType = $outputType->getInnermostType();
 		}
