@@ -17,14 +17,14 @@ use ReflectionProperty;
 use TheCodingMachine\GraphQLite\Mappers\Root\RootTypeMapperInterface;
 
 class DateTypeMapper implements RootTypeMapperInterface {
-	private static DateTimeType|null $dateTimeType = null;
-	private static DateType|null $dateType = null;
+	private static ?DateTimeType $dateTimeType = null;
+	private static ?DateType $dateType = null;
 
 	/**
 	 * @param RootTypeMapperInterface $next
 	 */
 	public function __construct(
-		private RootTypeMapperInterface $next
+		private RootTypeMapperInterface $next,
 	) {
 	}
 
@@ -32,7 +32,7 @@ class DateTypeMapper implements RootTypeMapperInterface {
 		Type $type,
 		?OutputType $subType,
 		$reflector,
-		DocBlock $docBlockObj
+		DocBlock $docBlockObj,
 	): OutputType&GraphQLType {
 		$mapped = $this->mapBaseType($type);
 
@@ -48,7 +48,7 @@ class DateTypeMapper implements RootTypeMapperInterface {
 		?InputType $subType,
 		string $argumentName,
 		ReflectionMethod|ReflectionProperty $reflector,
-		DocBlock $docBlockObj
+		DocBlock $docBlockObj,
 	): InputType&GraphQLType {
 		$mapped = $this->mapBaseType($type);
 

@@ -12,7 +12,7 @@ class ForbiddenException extends Error {
 			previous: $previous,
 			extensions: [
 				'category' => 'authorization',
-			]
+			],
 		);
 	}
 }

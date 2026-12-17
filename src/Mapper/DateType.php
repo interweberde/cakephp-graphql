@@ -34,7 +34,7 @@ class DateType extends ScalarType {
 	/**
 	 * @var string|null
 	 */
-	public string|null $description = 'The `Date` scalar type represents time data, represented as an ISO-8601 encoded UTC date string.';
+	public ?string $description = 'The `Date` scalar type represents time data, represented as an ISO-8601 encoded UTC date string.';
 
 	public function parseValue($value): ?Date {
 		if ($value === null) {
@@ -48,7 +48,7 @@ class DateType extends ScalarType {
 		return new Date($value);
 	}
 
-	public function parseLiteral($valueNode, array|null $variables = null): string {
+	public function parseLiteral($valueNode, ?array $variables = null): string {
 		if ($valueNode instanceof StringValueNode) {
 			return $valueNode->value;
 		}

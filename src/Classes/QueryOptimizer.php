@@ -33,7 +33,7 @@ class QueryOptimizer {
 	 * @param SelectQuery $query Query to be adjusted. The query instance will be mutated.
 	 * @param ResolveInfo $info GraphQL ResolveInfo
 	 * @param IdentityInterface $identity Identity for authorization
-	 * @param string|array<string, string> $authorizationScopes Set the main authorization scope that will be applied to the query and associations. Alternatively, pass an array with authorization scopes: default, main query (key: 'query'), all associations (key: 'assoc') or select associations (key: individual association name).
+	 * @param array<string, string>|string $authorizationScopes Set the main authorization scope that will be applied to the query and associations. Alternatively, pass an array with authorization scopes: default, main query (key: 'query'), all associations (key: 'assoc') or select associations (key: individual association name).
 	 * @param bool $pagination Enable this flag when applying the optimizer on a paginated query
 	 * @return SelectQuery
 	 */
@@ -46,7 +46,7 @@ class QueryOptimizer {
 	 * @param ResolveInfo $info GraphQL ResolveInfo
 	 * @param AuthorizationServiceInterface $authorizationService Authorization Service for authorization
 	 * @param IdentityInterface|null $identity Identity for authorization
-	 * @param string|array<string, string> $authorizationScopes Set the main authorization scope that will be applied to the query and associations. Alternatively, pass an array with authorization scopes: default, main query (key: 'query'), all associations (key: 'assoc') or select associations (key: individual association name).
+	 * @param array<string, string>|string $authorizationScopes Set the main authorization scope that will be applied to the query and associations. Alternatively, pass an array with authorization scopes: default, main query (key: 'query'), all associations (key: 'assoc') or select associations (key: individual association name).
 	 * @param bool $pagination Enable this flag when applying the optimizer on a paginated query
 	 * @return SelectQuery
 	 */
@@ -58,7 +58,7 @@ class QueryOptimizer {
 	 * @param SelectQuery $query Query to be adjusted. The query instance will be mutated.
 	 * @param ResolveInfo $info GraphQL ResolveInfo
 	 * @param callable(string $scope, SelectQuery $query): SelectQuery $applyScope
-	 * @param string|array<string, string> $authorizationScopes Set the main authorization scope that will be applied to the query and associations. Alternatively, pass an array with authorization scopes: default, main query (key: 'query'), all associations (key: 'assoc') or select associations (key: individual association name).
+	 * @param array<string, string>|string $authorizationScopes Set the main authorization scope that will be applied to the query and associations. Alternatively, pass an array with authorization scopes: default, main query (key: 'query'), all associations (key: 'assoc') or select associations (key: individual association name).
 	 * @param bool $pagination Enable this flag when applying the optimizer on a paginated query
 	 * @return SelectQuery
 	 */
@@ -85,7 +85,7 @@ class QueryOptimizer {
 	 * @param \Cake\Datasource\EntityInterface $entity
 	 * @param \GraphQL\Type\Definition\ResolveInfo $info
 	 * @param \Authorization\IdentityInterface $identity
-	 * @param string|array<string, string> $authorizationScopes
+	 * @param array<string, string>|string $authorizationScopes
 	 * @param bool $pagination
 	 * @return \Cake\Datasource\EntityInterface
 	 * @see QueryOptimizer::optimizeQuery()
@@ -102,7 +102,7 @@ class QueryOptimizer {
 	 * @param ResolveInfo $info
 	 * @param AuthorizationServiceInterface $authorizationService
 	 * @param IdentityInterface|null $identity
-	 * @param string|array<string, string> $authorizationScopes
+	 * @param array<string, string>|string $authorizationScopes
 	 * @param bool $pagination
 	 * @return EntityInterface
 	 * @see QueryOptimizer::optimizeQuery()
@@ -113,12 +113,12 @@ class QueryOptimizer {
 
 	/**
 	 * @template T of EntityInterface
-	 * @psalm-param T[] $entities
-	 * @psalm-return T[]
+	 * @psalm-param array<T> $entities
+	 * @psalm-return array<T>
 	 * @param EntityInterface $entity
 	 * @param ResolveInfo $info
 	 * @param callable(string $scope, SelectQuery $query): SelectQuery $applyScope
-	 * @param string|array $authorizationScopes
+	 * @param array|string $authorizationScopes
 	 * @param bool $pagination
 	 * @return EntityInterface
 	 */
@@ -137,14 +137,14 @@ class QueryOptimizer {
 
 	/**
 	 * @template T of \Cake\Datasource\EntityInterface
-	 * @psalm-param T[] $entities
-	 * @psalm-return T[]
-	 * @param \Cake\Datasource\EntityInterface[] $entities
+	 * @psalm-param array<T> $entities
+	 * @psalm-return array<T>
+	 * @param array<\Cake\Datasource\EntityInterface> $entities
 	 * @param \GraphQL\Type\Definition\ResolveInfo $info
 	 * @param \Authorization\IdentityInterface $identity
-	 * @param string|array<string, string> $authorizationScopes
+	 * @param array<string, string>|string $authorizationScopes
 	 * @param bool $pagination
-	 * @return \Cake\Datasource\EntityInterface[]
+	 * @return array<\Cake\Datasource\EntityInterface>
 	 * @see QueryOptimizer::optimizeQuery()
 	 */
 	public static function loadRequestedFieldsIntoEntities(array $entities, ResolveInfo $info, IdentityInterface $identity, string|array $authorizationScopes, bool $pagination = false): array {
@@ -153,15 +153,15 @@ class QueryOptimizer {
 
 	/**
 	 * @template T of \Cake\Datasource\EntityInterface
-	 * @psalm-param T[] $entities
-	 * @psalm-return T[]
-	 * @param \Cake\Datasource\EntityInterface[] $entities
+	 * @psalm-param array<T> $entities
+	 * @psalm-return array<T>
+	 * @param array<\Cake\Datasource\EntityInterface> $entities
 	 * @param \GraphQL\Type\Definition\ResolveInfo $info
 	 * @param AuthorizationServiceInterface $authorizationService
 	 * @param \Authorization\IdentityInterface|null $identity
-	 * @param string|array<string, string> $authorizationScopes
+	 * @param array<string, string>|string $authorizationScopes
 	 * @param bool $pagination
-	 * @return \Cake\Datasource\EntityInterface[]
+	 * @return array<\Cake\Datasource\EntityInterface>
 	 * @see QueryOptimizer::optimizeQuery()
 	 */
 	public static function loadRequestedFieldsIntoEntitiesWithOptionalUser(array $entities, ResolveInfo $info, AuthorizationServiceInterface $authorizationService, ?IdentityInterface $identity, string|array $authorizationScopes, bool $pagination = false): array {
@@ -170,14 +170,14 @@ class QueryOptimizer {
 
 	/**
 	 * @template T of \Cake\Datasource\EntityInterface
-	 * @psalm-param T[] $entities
-	 * @psalm-return T[]
+	 * @psalm-param array<T> $entities
+	 * @psalm-return array<T>
 	 * @param array $entities
 	 * @param ResolveInfo $info
 	 * @param callable(string $scope, SelectQuery $query): SelectQuery $applyScope
-	 * @param string|array $authorizationScopes
+	 * @param array|string $authorizationScopes
 	 * @param bool $pagination
-	 * @return array|T[]
+	 * @return array|array<T>
 	 * @see QueryOptimizer::optimizeQuery()
 	 */
 	public static function loadRequestedFieldsIntoEntitiesWithCustomApplyScope(array $entities, ResolveInfo $info, callable $applyScope, string|array $authorizationScopes, bool $pagination = false): array {
@@ -191,7 +191,7 @@ class QueryOptimizer {
 		$Model = FactoryLocator::get('Table')->get($entities[0]->getSource());
 		['contain' => $contain] = static::getRequestedQueryFields($info, $Model->query(), $applyScope, $authorizationScopes, $pagination);
 
-		/** @psalm-var T[] $entities */
+		/** @psalm-var array<T> $entities */
 		$entities = $Model->loadInto($entities, $contain);
 
 		return $entities;
@@ -211,7 +211,7 @@ class QueryOptimizer {
 		return $authorizationScopes;
 	}
 
-	protected static function _getFieldGetterReflection(\ReflectionClass $entityReflection, string $field): \ReflectionMethod|null {
+	protected static function _getFieldGetterReflection(\ReflectionClass $entityReflection, string $field): ?\ReflectionMethod {
 		// TODO: in theory we'd need to iterate all methods and their annotations for field name
 		// TODO: it may be a better idea to resolve the field from the entity - especially for relations.
 		$possibleNames = [$field, 'get' . ucfirst($field)];
@@ -229,7 +229,7 @@ class QueryOptimizer {
 		return $methodReflection;
 	}
 
-	protected static function _getFieldDependency(array $entityClasses, string $field): FieldDependencies|null {
+	protected static function _getFieldDependency(array $entityClasses, string $field): ?FieldDependencies {
 		foreach ($entityClasses as $entityClass) {
 			$result = Cache::remember(static::_escapeCacheKey($entityClass . '::' . $field), function () use ($field, $entityClass) {
 				$entityReflection = new ReflectionClass($entityClass);
@@ -277,11 +277,11 @@ class QueryOptimizer {
 						array_map(
 							static fn (\ReflectionAttribute $attr) => [
 								$attr->getArguments()['name'] ?? null,
-								$attr->getArguments()['sourceName'] ?? null
+								$attr->getArguments()['sourceName'] ?? null,
 							],
 							$fields,
 						),
-						static fn (array $res) => $res[0] !== null && $res[1] !== null
+						static fn (array $res) => $res[0] !== null && $res[1] !== null,
 					);
 
 					return array_combine(
@@ -322,8 +322,8 @@ class QueryOptimizer {
 								sprintf(
 									'malformed dependency in field: %s::%s',
 									$Model->getEntityClass(),
-									$field
-								)
+									$field,
+								),
 							);
 						}
 
@@ -454,8 +454,8 @@ class QueryOptimizer {
 					array_slice(
 						explode('.', $key),
 						0,
-						-1
-					)
+						-1,
+					),
 				);
 
 				if (
@@ -506,34 +506,34 @@ class QueryOptimizer {
 	 * @throws \ReflectionException
 	 */
 	protected static function getLookupClass(OutputType $outputType): ?string {
-			if ($outputType instanceof WrappingType) {
-				$outputType = $outputType->getInnermostType();
-			}
+		if ($outputType instanceof WrappingType) {
+			$outputType = $outputType->getInnermostType();
+		}
 
-			if (
+		if (
 				str_starts_with($outputType->name(), 'Porpaginas')
 				&& ($outputType->config['fields'] ?? null) instanceof \Closure
-			) {
-				$reflect = new \ReflectionFunction($outputType->config['fields']);
+		) {
+			$reflect = new \ReflectionFunction($outputType->config['fields']);
 
-				$subType = $reflect->getStaticVariables()['subType'] ?? null;
+			$subType = $reflect->getStaticVariables()['subType'] ?? null;
 
-				if (!$subType instanceof WrappingType) {
-					return null;
-				}
-
-				$outputType = $subType->getInnermostType();
+			if (!$subType instanceof WrappingType) {
+				return null;
 			}
 
-			if (($outputType->config['fields'] ?? null) instanceof \Closure) {
-				$reflect = new \ReflectionFunction($outputType->config['fields']);
+			$outputType = $subType->getInnermostType();
+		}
 
-				$annotated = $reflect->getStaticVariables()['annotatedObject'] ?? null;
+		if (($outputType->config['fields'] ?? null) instanceof \Closure) {
+			$reflect = new \ReflectionFunction($outputType->config['fields']);
 
-				if (is_object($annotated)) {
-					return $annotated::class;
-				}
+			$annotated = $reflect->getStaticVariables()['annotatedObject'] ?? null;
+
+			if (is_object($annotated)) {
+				return $annotated::class;
 			}
+		}
 
 			return null;
 	}
@@ -560,7 +560,7 @@ class QueryOptimizer {
 		$lookupTypes = array_unique(array_filter($lookupTypes));
 
 		$key = 'cake-query-fields-' . static::_escapeCacheKey($Model->getEntityClass()) . '-' . hash('xxh128', serialize($_fields));
-		['select' => $select, 'contain' => $contain] = Cache::remember($key, fn() => static::_getModelFieldsAndContain($_fields, $Model, $lookupTypes, $pagination), 'graphql');
+		['select' => $select, 'contain' => $contain] = Cache::remember($key, fn () => static::_getModelFieldsAndContain($_fields, $Model, $lookupTypes, $pagination), 'graphql');
 
 		try {
 			$select = static::_applyVirtualFields($select, $Model, $query);
@@ -595,8 +595,8 @@ class QueryOptimizer {
 				$parts = explode('.', $key);
 
 				return array_map(
-					fn(int $len) => implode('.', array_slice($parts, 0, $len)),
-					range(1, count($parts))
+					fn (int $len) => implode('.', array_slice($parts, 0, $len)),
+					range(1, count($parts)),
 				);
 			})
 			->unfold()
@@ -617,8 +617,8 @@ class QueryOptimizer {
 
 							return self::getSourceNameForField($AssocModel, $field, [$AssocModel, 'hasField']);
 						},
-						$value['fields'] ?? []
-					)
+						$value['fields'] ?? [],
+					),
 				);
 
 				$forceFields = $AssocModel->forceFields ?? [];
@@ -712,7 +712,7 @@ class QueryOptimizer {
 				$item,
 				$key
 					? $key . '.' . $itemKey
-					: $itemKey
+					: $itemKey,
 			);
 			$result = array_merge_recursive($result, $addToResult);
 		}
@@ -763,7 +763,7 @@ class QueryOptimizer {
 	/**
 	 * @param \Cake\ORM\Table $Model
 	 * @param string $field
-	 * @param callable(string $field): boolean|string|null $validateField
+	 * @param callable(string $field): bool|string|null $validateField
 	 * @return string|null
 	 * @throws \ReflectionException
 	 */
@@ -771,6 +771,7 @@ class QueryOptimizer {
 		$class = $Model->getEntityClass();
 		$magicFieldArgs = Cache::remember(static::_escapeCacheKey('cake-query-optimizer_' . $class), function () use ($class) {
 			$entityReflection = new \ReflectionClass($class);
+
 			return array_map(fn (\ReflectionAttribute $a) => $a->getArguments(), $entityReflection->getAttributes(MagicField::class));
 		}, 'graphql');
 

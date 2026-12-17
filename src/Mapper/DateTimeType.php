@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Interweber\GraphQL\Mapper;
 
-use Cake\I18n\Date;
 use Cake\I18n\DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -30,7 +29,7 @@ class DateTimeType extends ScalarType {
 	/**
 	 * @var string|null
 	 */
-	public string|null $description = 'The `CustomDateTime` scalar type represents time data, represented as an ISO-8601 encoded UTC date string.';
+	public ?string $description = 'The `CustomDateTime` scalar type represents time data, represented as an ISO-8601 encoded UTC date string.';
 
 	public function parseValue($value): ?DateTime {
 		if ($value === null) {
@@ -44,7 +43,7 @@ class DateTimeType extends ScalarType {
 		return new DateTime($value);
 	}
 
-	public function parseLiteral($valueNode, array|null $variables = null): string {
+	public function parseLiteral($valueNode, ?array $variables = null): string {
 		if ($valueNode instanceof StringValueNode) {
 			return $valueNode->value;
 		}

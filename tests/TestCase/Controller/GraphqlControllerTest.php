@@ -104,9 +104,9 @@ class GraphqlControllerTest extends TestCase {
 		$this->assertEquals(
 			\DateTimeImmutable::createFromFormat(
 				\DateTimeInterface::ATOM,
-				$foo['date']
+				$foo['date'],
 			)->format(\DateTimeInterface::ATOM),
-			$foo['date']
+			$foo['date'],
 		);
 
 		$this->assertArrayHasKey('datetime', $foo);
@@ -114,9 +114,9 @@ class GraphqlControllerTest extends TestCase {
 		$this->assertEquals(
 			\DateTimeImmutable::createFromFormat(
 				\DateTimeInterface::ATOM,
-				$foo['date']
+				$foo['date'],
 			)->format(\DateTimeInterface::ATOM),
-			$foo['date']
+			$foo['date'],
 		);
 	}
 

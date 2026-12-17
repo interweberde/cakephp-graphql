@@ -14,14 +14,14 @@ class IdMatcher extends BaseMatcher {
 		?ID $neq,
 		?array $in,
 		?array $nin,
-		?bool $null
+		?bool $null,
 	) {
 		parent::__construct(
 			$eq?->val(),
 			$neq?->val(),
 			$in ? array_map(fn (ID $i) => $i->val(), $in) : null,
 			$nin ? array_map(fn (ID $i) => $i->val(), $nin) : null,
-			$null
+			$null,
 		);
 	}
 
@@ -35,7 +35,7 @@ class IdMatcher extends BaseMatcher {
 
 			$filterExp = $this->build(
 				$query,
-				$query->getRepository()->getAssociation($relation)->aliasField($field)
+				$query->getRepository()->getAssociation($relation)->aliasField($field),
 			);
 
 			if (!$filterExp->count()) {
@@ -47,7 +47,7 @@ class IdMatcher extends BaseMatcher {
 				$query->getRepository()->find()
 					->select($pk)
 					->leftJoinWith($relation)
-					->where($filterExp)
+					->where($filterExp),
 			);
 		};
 	}

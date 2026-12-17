@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Interweber\GraphQL\Factory;
 
@@ -20,7 +21,7 @@ class MatcherFactory {
 	 */
 	#[Factory]
 	public static function factoryBoolean(
-		bool $eq
+		bool $eq,
 	): BooleanMatcher {
 		return new BooleanMatcher($eq);
 	}
@@ -28,8 +29,8 @@ class MatcherFactory {
 	/**
 	 * @param DateTimeImmutable|null $eq Match if Entry equals DateTime
 	 * @param DateTimeImmutable|null $neq Match if Entry does not equal DateTime
-	 * @param DateTimeImmutable[]|null $in Match if Entry is in list
-	 * @param DateTimeImmutable[]|null $nin Match if Entry is not in list
+	 * @param array<DateTimeImmutable>|null $in Match if Entry is in list
+	 * @param array<DateTimeImmutable>|null $nin Match if Entry is not in list
 	 * @param DateTimeImmutable|null $lte Match if Entry is less or equal than DateTime
 	 * @param DateTimeImmutable|null $gte Match if Entry is greater or equal than DateTime
 	 * @param DateTimeImmutable|null $lt Match if Entry is less than DateTime
@@ -47,7 +48,7 @@ class MatcherFactory {
 		?DateTimeImmutable $gte,
 		?DateTimeImmutable $lt,
 		?DateTimeImmutable $gt,
-		?bool $null
+		?bool $null,
 	): DateMatcher {
 		return new DateMatcher($eq, $neq, $in, $nin, $lte, $gte, $lt, $gt, $null);
 	}
@@ -55,8 +56,8 @@ class MatcherFactory {
 	/**
 	 * @param int|null $eq Match if Entry equals int
 	 * @param int|null $neq Match if Entry does not equal int
-	 * @param int[]|null $in Match if Entry is in list
-	 * @param int[]|null $nin Match if Entry is not in list
+	 * @param array<int>|null $in Match if Entry is in list
+	 * @param array<int>|null $nin Match if Entry is not in list
 	 * @param int|null $lte Match if Entry is less or equal than int
 	 * @param int|null $gte Match if Entry is greater or equal than int
 	 * @param int|null $lt Match if Entry is less than int
@@ -74,7 +75,7 @@ class MatcherFactory {
 		?int $gte,
 		?int $lt,
 		?int $gt,
-		?bool $null
+		?bool $null,
 	): IntMatcher {
 		return new IntMatcher($eq, $neq, $in, $nin, $lte, $gte, $lt, $gt, $null);
 	}
@@ -82,8 +83,8 @@ class MatcherFactory {
 	/**
 	 * @param float|null $eq Match if Entry equals float
 	 * @param float|null $neq Match if Entry does not equal float
-	 * @param float[]|null $in Match if Entry is in list
-	 * @param float[]|null $nin Match if Entry is not in list
+	 * @param array<float>|null $in Match if Entry is in list
+	 * @param array<float>|null $nin Match if Entry is not in list
 	 * @param float|null $lte Match if Entry is less or equal than float
 	 * @param float|null $gte Match if Entry is greater or equal than float
 	 * @param float|null $lt Match if Entry is less than float
@@ -101,7 +102,7 @@ class MatcherFactory {
 		?float $gte,
 		?float $lt,
 		?float $gt,
-		?bool $null
+		?bool $null,
 	): FloatMatcher {
 		return new FloatMatcher($eq, $neq, $in, $nin, $lte, $gte, $lt, $gt, $null);
 	}
@@ -109,8 +110,8 @@ class MatcherFactory {
 	/**
 	 * @param ID|null $eq
 	 * @param ID|null $neq
-	 * @param ID[]|null $in
-	 * @param ID[]|null $nin
+	 * @param array<ID>|null $in
+	 * @param array<ID>|null $nin
 	 * @return IdMatcher
 	 */
 	#[Factory]
@@ -119,7 +120,7 @@ class MatcherFactory {
 		?ID $neq,
 		?array $in,
 		?array $nin,
-		?bool $null
+		?bool $null,
 	): IdMatcher {
 		return new IdMatcher($eq, $neq, $in, $nin, $null);
 	}
@@ -127,8 +128,8 @@ class MatcherFactory {
 	/**
 	 * @param string|null $eq Match if Entry equals string
 	 * @param string|null $neq Match if Entry does not equal string
-	 * @param string[]|null $in Match if Entry is in list
-	 * @param string[]|null $nin Match if Entry is not in list
+	 * @param array<string>|null $in Match if Entry is in list
+	 * @param array<string>|null $nin Match if Entry is not in list
 	 * @param string|null $startsWith Match if Entry starts with string
 	 * @param string|null $endsWith Match if Entry ends with string
 	 * @param string|null $contains Match if Entry contains string
@@ -144,7 +145,7 @@ class MatcherFactory {
 		?string $startsWith,
 		?string $endsWith,
 		?string $contains,
-		?bool $null
+		?bool $null,
 	): StringMatcher {
 		return new StringMatcher($eq, $neq, $in, $nin, $startsWith, $endsWith, $contains, $null);
 	}

@@ -10,7 +10,7 @@ use TheCodingMachine\GraphQLite\Annotations\Query;
 class IdentityController {
 	#[Query(outputType: 'ID!')]
 	public function whoami(
-		#[InjectUser] User $user
+		#[InjectUser] User $user,
 	) {
 		return $user->id;
 	}

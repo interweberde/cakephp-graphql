@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace TestApp\Policy;
 
 use Cake\Core\Configure;
-use Cake\ORM\Query;
 
 class BazsTablePolicy extends TablePolicy {
 	public function scopeShow($user, \Cake\ORM\Query\SelectQuery $query): \Cake\ORM\Query\SelectQuery {

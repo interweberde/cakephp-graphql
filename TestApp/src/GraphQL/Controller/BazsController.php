@@ -21,7 +21,7 @@ class BazsController extends BaseController {
 		ResolveInfo $resolveInfo,
 		#[InjectUser]
 		User $identity,
-		ID $id
+		ID $id,
 	): Baz {
 		return $this->dataHandler->fetchEntityByPK($resolveInfo, $identity, $id);
 	}

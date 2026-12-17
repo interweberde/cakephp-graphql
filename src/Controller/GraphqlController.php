@@ -49,10 +49,9 @@ class GraphqlController extends Controller {
 
 	protected Schema $schema;
 
-	public function viewClasses(): array
-    {
-        return [JsonView::class];
-    }
+	public function viewClasses(): array {
+		return [JsonView::class];
+	}
 
 	public function initialize(): void {
 		parent::initialize();
@@ -65,14 +64,14 @@ class GraphqlController extends Controller {
 		}
 
 		/**
-		 * @param Error[] $errors
+		 * @param array<Error> $errors
 		 * @param callable(\Throwable): array{ message: string, locations?: array<int, array{line: int, column: int}>, path?: array<int, int|string>, extensions?: array<string, mixed> } $formatter
 		 * @return array<array{ message: string, locations?: array<int, array{line: int, column: int}>, path?: array<int, int|string>, extensions?: array<string, mixed> }>
 		 */
 		$myErrorHandler = function (array $errors, callable $formatter) {
 			$errors = array_map(function (\Throwable $error) {
 				$event = $this->getEventManager()->dispatch(
-					new Event('onGraphqlError', $this, ['error' => $error])
+					new Event('onGraphqlError', $this, ['error' => $error]),
 				);
 
 				$res = $event->getResult();
@@ -98,7 +97,7 @@ class GraphqlController extends Controller {
 							$error->getPositions(),
 							$error->path,
 							$prev,
-							$error->getExtensions()
+							$error->getExtensions(),
 						);
 					} else {
 						$err = new \Interweber\GraphQL\Exception\RecordNotFoundException(previous: $prev);
@@ -141,12 +140,12 @@ class GraphqlController extends Controller {
 			->setDebugFlag(
 				Configure::read('debug')
 					? DebugFlag::RETHROW_UNSAFE_EXCEPTIONS
-					: DebugFlag::NONE
+					: DebugFlag::NONE,
 			)
 			->setQueryBatching(true);
 
 		$config->setContext(
-			new CakePHPRequestContext($this->request)
+			new CakePHPRequestContext($this->request),
 		);
 
 		$builder

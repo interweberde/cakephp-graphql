@@ -17,12 +17,12 @@ class IntMatcher extends BaseMatcher {
 		protected ?int $gte,
 		protected ?int $lt,
 		protected ?int $gt,
-		?bool $null
+		?bool $null,
 	) {
 		parent::__construct($eq, $neq, $in, $nin, $null);
 	}
 
-	public function build(SelectQuery $query, ExpressionInterface|string $field): QueryExpression | null {
+	public function build(SelectQuery $query, ExpressionInterface|string $field): ?QueryExpression {
 		$expr = $this->buildBasic($query, $field);
 
 		if ($this->lte) {

@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Interweber\GraphQL\Handler;
 
@@ -21,7 +22,7 @@ use TheCodingMachine\GraphQLite\Types\ID;
  */
 class AuthenticationServiceDataHandler extends DataHandler {
 	/**
-	 * @param class-string<T>|T $model
+	 * @param T|class-string<T> $model
 	 * @param AuthorizationServiceInterface $authorizationService
 	 */
 	public function __construct($model, protected readonly AuthorizationServiceInterface $authorizationService) {
@@ -33,7 +34,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 	 * @param UserInterface|null $user
 	 * @param Filter|null $filter
 	 * @param Sorter|null $sorter
-	 * @param string|array<string, string> $scope see QueryOptimizer::optimizeQuery() $authorizationScopes
+	 * @param array<string, string>|string $scope see QueryOptimizer::optimizeQuery() $authorizationScopes
 	 * @param string $finder
 	 * @param mixed ...$finderArgs
 	 * @return CakeORMPaginationResult<E>
@@ -46,7 +47,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 		?Sorter $sorter = null,
 		string|array $scope = 'list',
 		string $finder = 'all',
-		mixed ...$finderArgs
+		mixed ...$finderArgs,
 	): CakeORMPaginationResult {
 		$query = $this->model->find($finder, ...$finderArgs);
 		$query = QueryOptimizer::optimizeQueryWithOptionalUser($query, $resolveInfo, $this->authorizationService, $user, $scope, true);
@@ -67,7 +68,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 	 * @param AuthorizationServiceInterface $authorizationService
 	 * @param UserInterface|null $user
 	 * @param EntityInterface $entity
-	 * @param string|array<string, string> $scope
+	 * @param array<string, string>|string $scope
 	 * @param string $finder
 	 * @param mixed ...$finderArgs
 	 * @return E
@@ -79,7 +80,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 		EntityInterface $entity,
 		string|array $scope = 'show',
 		string $finder = 'all',
-		mixed ...$finderArgs
+		mixed ...$finderArgs,
 	) {
 		if ($entity->get('_locale') && $this->model->hasBehavior('Translate')) {
 			$this->model->setLocale($entity->get('_locale'));
@@ -92,7 +93,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 	 * @param ResolveInfo $resolveInfo
 	 * @param UserInterface|null $user
 	 * @param mixed $id
-	 * @param string|array<string, string> $scope
+	 * @param array<string, string>|string $scope
 	 * @param string $finder
 	 * @param mixed ...$finderArgs
 	 * @return E
@@ -104,7 +105,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 		mixed $id,
 		string|array $scope = 'show',
 		string $finder = 'all',
-		mixed ...$finderArgs
+		mixed ...$finderArgs,
 	) {
 		$pk = $this->model->getPrimaryKey();
 
@@ -120,7 +121,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 	 * @param UserInterface|null $user
 	 * @param string $field
 	 * @param ID|string|int $id
-	 * @param string|array<string, string> $scope
+	 * @param array<string, string>|string $scope
 	 * @param string $finder
 	 * @param mixed ...$finderArgs
 	 * @return E
@@ -132,7 +133,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 		ID|string|int $id,
 		string|array $scope = 'show',
 		string $finder = 'all',
-		mixed ...$finderArgs
+		mixed ...$finderArgs,
 	) {
 		$query = $this->model->find($finder, ...$finderArgs)->where([
 			$this->model->aliasField($field) => (string) $id,
@@ -164,7 +165,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 		EntityInterface $entity,
 		string $fetchScope = 'show',
 		string $finder = 'all',
-		mixed ...$finderArgs
+		mixed ...$finderArgs,
 	) {
 		if (!$this->authorizationService->can($user, 'create', $entity)) {
 			throw new ForbiddenException();
@@ -191,7 +192,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 		EntityInterface $entity,
 		string $fetchScope = 'show',
 		string $finder = 'all',
-		mixed ...$finderArgs
+		mixed ...$finderArgs,
 	) {
 		if (!$this->authorizationService->can($user, 'update', $entity)) {
 			throw new ForbiddenException();
@@ -205,7 +206,7 @@ class AuthenticationServiceDataHandler extends DataHandler {
 	public function deleteEntity(
 		?UserInterface $user,
 		string $field,
-		ID $id
+		ID $id,
 	): bool {
 		$entity = $this->fetchEntityByField(null, $user, $field, $id);
 		if (!$this->authorizationService->can($user, 'delete', $entity)) {

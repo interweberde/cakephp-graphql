@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Interweber\GraphQL\Classes;
 
 use Cake\Collection\CollectionInterface;
-use Cake\Datasource\ResultSetInterface;
 
 /**
  * Class CakeORMPaginationPage
@@ -17,27 +16,27 @@ class CakeORMPaginationPage implements PaginationPage {
 	/**
 	 * @var \Cake\Collection\CollectionInterface
 	 */
-	private $resultSet;
+	private \Cake\Collection\CollectionInterface $resultSet;
 	/**
 	 * @var int
 	 */
-	private $offset;
+	private int $offset;
 	/**
 	 * @var int
 	 */
-	private $page;
+	private int $page;
 	/**
 	 * @var int
 	 */
-	private $limit;
+	private int $limit;
 	/**
 	 * @var int
 	 */
-	private $total;
+	private int $total;
 	/**
 	 * @var \Closure
 	 */
-	private $mapResults;
+	private \Closure $mapResults;
 
 	public function __construct(CollectionInterface $resultSet, int $offset, int $page, int $limit, int $total, ?\Closure $mapResults = null) {
 		$this->resultSet = $resultSet;

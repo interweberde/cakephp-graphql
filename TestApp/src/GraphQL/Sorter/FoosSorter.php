@@ -18,7 +18,7 @@ class FoosSorter extends Sorter {
 	#[Factory(name: 'FoosSortFieldInput', default: false)]
 	public function fieldFactory(
 		FoosSorterFields $field,
-		Direction $direction
+		Direction $direction,
 	): SortField {
 		return new SortField($field, $direction);
 	}
@@ -30,7 +30,7 @@ class FoosSorter extends Sorter {
 	#[Factory]
 	public static function factory(
 		#[UseInputType('[FoosSortFieldInput!]!')]
-		array $fields
+		array $fields,
 	): self {
 		$order = [];
 

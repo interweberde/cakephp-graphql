@@ -18,12 +18,12 @@ class DateMatcher extends BaseMatcher {
 		protected ?DateTimeImmutable $gte,
 		protected ?DateTimeImmutable $lt,
 		protected ?DateTimeImmutable $gt,
-		?bool $null
+		?bool $null,
 	) {
 		parent::__construct($eq, $neq, $in, $nin, $null);
 	}
 
-	public function build(SelectQuery $query, ExpressionInterface|string $field): QueryExpression | null {
+	public function build(SelectQuery $query, ExpressionInterface|string $field): ?QueryExpression {
 		$expr = $this->buildBasic($query, $field);
 
 		if ($this->lte) {

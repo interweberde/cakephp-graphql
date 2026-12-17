@@ -5,11 +5,11 @@ namespace Interweber\GraphQL\Filter\Matcher;
 
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
-use Cake\ORM\Query\SelectQuery;
 use Cake\Database\Query\SelectQuery as DbSelectQuery;
+use Cake\ORM\Query\SelectQuery;
 
 abstract class Matcher {
-	abstract public function build(SelectQuery $query, ExpressionInterface|string $field): QueryExpression | null;
+	abstract public function build(SelectQuery $query, ExpressionInterface|string $field): ?QueryExpression;
 
 	public function aliasField(SelectQuery|DbSelectQuery $query, string $field, ?string $alias = null): string {
 		if ($query instanceof SelectQuery) {
@@ -21,9 +21,9 @@ abstract class Matcher {
 		}
 
 		if (str_contains($field, '.')) {
-            return $field;
-        }
+			return $field;
+		}
 
-        return $alias . '.' . $field;
+		return $alias . '.' . $field;
 	}
 }

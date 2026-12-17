@@ -5,7 +5,6 @@ namespace Interweber\GraphQL\Classes;
 
 use Cake\Cache\Cache;
 use Cake\Core\Configure;
-use Cake\Core\Plugin;
 use Cake\Event\Event;
 use Cake\Event\EventManager;
 use Interweber\GraphQL\Mapper\DateTypeMapperFactory;
@@ -22,11 +21,8 @@ class SchemaGenerator {
 	public function getSchemaFactory(): SchemaFactory {
 		$cache = Cache::pool('graphql');
 
-		$pluginPath = Plugin::classPath('Interweber/GraphQL');
-		$path = str_replace(ROOT . DS, '', $pluginPath);
-
 		$result = EventManager::instance()->dispatch(
-			new Event('getGraphQlClassNameMapper', null)
+			new Event('getGraphQlClassNameMapper', null),
 		)->getResult();
 
 		if ($result) {

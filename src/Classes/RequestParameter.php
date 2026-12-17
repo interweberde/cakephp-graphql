@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Interweber\GraphQL\Classes;
 
@@ -7,7 +8,6 @@ use TheCodingMachine\GraphQLite\GraphQLRuntimeException as GraphQLException;
 use TheCodingMachine\GraphQLite\Parameters\ParameterInterface;
 
 class RequestParameter implements ParameterInterface {
-
 	/**
 	 * @param object|null $source
 	 * @param array<string, mixed> $args

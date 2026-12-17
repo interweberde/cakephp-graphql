@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Interweber\GraphQL\Classes;
 
-use Cake\Datasource\Exception\PageOutOfBoundsException;
 use Cake\Datasource\Paging\SimplePaginator;
 use Cake\ORM\Query\SelectQuery;
 use Closure;
@@ -24,7 +23,7 @@ class CakeORMPaginationResult implements PaginationResult {
 
 	protected bool $noPageLimit = false;
 
-	protected Closure|null $mapResult = null;
+	protected ?Closure $mapResult = null;
 
 	public function __construct(SelectQuery $query, $noPageLimit = false, ?Closure $mapResult = null) {
 		$this->noPageLimit = $noPageLimit;

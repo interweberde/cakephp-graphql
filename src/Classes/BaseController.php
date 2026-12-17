@@ -29,7 +29,7 @@ class BaseController {
 	protected AuthenticationServiceDataHandler $dataHandler;
 
 	public function __construct(
-		\Authorization\AuthorizationServiceInterface $authorizationService
+		\Authorization\AuthorizationServiceInterface $authorizationService,
 	) {
 		if (empty($this->modelName)) {
 			[, $name] = namespaceSplit(static::class);

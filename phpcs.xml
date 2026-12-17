@@ -3,11 +3,17 @@
 	<description>Coding standard based on CakePHP, but allowing Braces on the same Line.</description>
 
 	<arg name="extensions" value="php"/>
-	<!-- Include the whole CakePHP standard -->
+	<!-- Include the base Interweber standard -->
 	<rule ref="vendor/interweberde/interweber-cs/Interweber/ruleset.xml">
 		<!-- this rule breaks psalm template-types - therefore disabling it. -->
 		<exclude name="SlevomatCodingStandard.Namespaces.FullyQualifiedClassNameInAnnotation"/>
 		<exclude name="Generic.WhiteSpace.DisallowTabIndent.TabsUsed"/>
+		<exclude name="SlevomatCodingStandard.Namespaces.ReferenceUsedNamesOnly.ReferenceViaFullyQualifiedName"/>
+		<exclude
+			name="SlevomatCodingStandard.Attributes.AttributeAndTargetSpacing.IncorrectLinesCountBetweenAttributeAndTarget"/>
+		<!-- TODO: in the long run, we'll want to enable these two rules -->
+		<exclude name="SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingAnyTypeHint"/>
+		<exclude name="SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingAnyTypeHint"/>
 	</rule>
 	<rule ref="vendor/sirbrillig/phpcs-variable-analysis/VariableAnalysis/ruleset.xml"/>
 	<rule ref="SlevomatCodingStandard.Namespaces.UnusedUses">
@@ -16,4 +22,20 @@
 		</properties>
 	</rule>
 	<rule ref="Generic.WhiteSpace.DisallowSpaceIndent.SpacesUsed"/>
+	<rule
+		ref="SlevomatCodingStandard.Attributes.AttributeAndTargetSpacing.IncorrectLinesCountBetweenAttributeAndTarget">
+		<properties>
+			<property name="allowOnSameLine" value="true"/>
+		</properties>
+	</rule>
+	<rule ref="SlevomatCodingStandard.Functions.ArrowFunctionDeclaration">
+		<properties>
+			<property name="spacesCountAfterKeyword" value="1"/>
+		</properties>
+	</rule>
+	<rule ref="Generic.Formatting.SpaceAfterCast">
+		<properties>
+			<property name="spacing" value="1"/>
+		</properties>
+	</rule>
 </ruleset>

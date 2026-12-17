@@ -27,8 +27,8 @@ class EnumMatcher extends BaseMatcher {
 						->leftJoinWith($relation)
 						->where($this->build(
 							$query,
-							$query->getRepository()->getAssociation($relation)->aliasField($field)
-						))
+							$query->getRepository()->getAssociation($relation)->aliasField($field),
+						)),
 				));
 		};
 	}

@@ -1,13 +1,11 @@
 <?php
+declare(strict_types=1);
 
 namespace Interweber\GraphQL\Command\Bake;
 
 use Bake\Command\SimpleBakeCommand;
 use Cake\Console\Arguments;
 use Cake\Console\ConsoleOptionParser;
-use Cake\Database\Type\EnumType;
-use Cake\Database\TypeFactory;
-use Cake\ORM\Association;
 use Cake\ORM\TableRegistry;
 use Cake\Utility\Inflector;
 
@@ -19,7 +17,7 @@ class GraphqlControllerCommand extends SimpleBakeCommand {
 	}
 
 	public function fileName(string $name): string {
-		return sprintf("%sController.php", $name);
+		return sprintf('%sController.php', $name);
 	}
 
 	public function template(): string {
@@ -38,7 +36,7 @@ class GraphqlControllerCommand extends SimpleBakeCommand {
 					'create',
 					'update',
 					'delete',
-				]
+				],
 			]);
 
 		return $parser;
@@ -47,7 +45,7 @@ class GraphqlControllerCommand extends SimpleBakeCommand {
 	public function templateData(Arguments $arguments): array {
 		['namespace' => $namespace] = parent::templateData($arguments);
 
- 		$name = $this->_getName($arguments->getArgumentAt(0));
+		$name = $this->_getName($arguments->getArgumentAt(0));
 		$name = Inflector::camelize($name);
 
 		$modelName = $this->_modelNameFromKey($name);

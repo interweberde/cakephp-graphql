@@ -95,7 +95,7 @@ class Foo extends Entity {
 	}
 
 	/**
-	 * @return Qux[]
+	 * @return array<Qux>
 	 */
 	#[Field]
 	#[FieldDependencies(dependencies: ['Bazs.Bars.Quxs'], remapFields: true)]

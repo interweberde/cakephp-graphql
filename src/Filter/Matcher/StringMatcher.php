@@ -16,12 +16,12 @@ class StringMatcher extends BaseMatcher {
 		protected ?string $startsWith,
 		protected ?string $endsWith,
 		protected ?string $contains,
-		?bool $null
+		?bool $null,
 	) {
 		parent::__construct($eq, $neq, $in, $nin, $null);
 	}
 
-	public function build(SelectQuery $query, ExpressionInterface|string $field): QueryExpression | null {
+	public function build(SelectQuery $query, ExpressionInterface|string $field): ?QueryExpression {
 		$expr = $this->buildBasic($query, $field);
 
 		if ($this->startsWith) {

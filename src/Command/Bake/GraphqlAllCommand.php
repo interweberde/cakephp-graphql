@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Interweber\GraphQL\Command\Bake;
 
@@ -56,7 +57,7 @@ class GraphqlAllCommand extends BakeCommand {
 					'create',
 					'update',
 					'delete',
-				]
+				],
 			]);
 
 		return $parser;
@@ -91,7 +92,7 @@ class GraphqlAllCommand extends BakeCommand {
 			$model = $this->getTableLocator()->get($plugin . $table);
 
 			if (!str_starts_with($model::class, $namespace)) {
-				$io->info(sprintf("Skipping %s. Class %s is not in namespace %s\\", $plugin . $table, $model::class, $namespace));
+				$io->info(sprintf('Skipping %s. Class %s is not in namespace %s\\', $plugin . $table, $model::class, $namespace));
 				continue;
 			}
 

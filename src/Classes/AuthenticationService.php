@@ -6,7 +6,6 @@ namespace Interweber\GraphQL\Classes;
 use Authentication\IdentityInterface;
 use Authorization\AuthorizationServiceInterface;
 use Cake\Http\Exception\InternalErrorException;
-use Cake\Routing\Router;
 use Psr\Http\Message\ServerRequestInterface;
 use TheCodingMachine\GraphQLite\Security\AuthenticationServiceInterface;
 
@@ -14,9 +13,9 @@ class AuthenticationService implements AuthenticationServiceInterface {
 	public function __construct(protected readonly ServerRequestInterface $request) {
 	}
 
-	private \Authentication\AuthenticationServiceInterface|null $authentication = null;
+	private ?\Authentication\AuthenticationServiceInterface $authentication = null;
 
-	private AuthorizationServiceInterface|null $authorization = null;
+	private ?AuthorizationServiceInterface $authorization = null;
 
 	protected function getAuthenticationService(): \Authentication\AuthenticationServiceInterface {
 		if ($this->authentication) {

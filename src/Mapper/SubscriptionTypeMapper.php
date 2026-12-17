@@ -21,7 +21,7 @@ class SubscriptionTypeMapper implements RootTypeMapperInterface {
 	 * @param RootTypeMapperInterface $next
 	 */
 	public function __construct(
-		private RootTypeMapperInterface $next
+		private RootTypeMapperInterface $next,
 	) {
 	}
 
@@ -29,7 +29,7 @@ class SubscriptionTypeMapper implements RootTypeMapperInterface {
 		Type $type,
 		?OutputType $subType,
 		$reflector,
-		DocBlock $docBlockObj
+		DocBlock $docBlockObj,
 	): OutputType&GraphQLType {
 		return $this->next->toGraphQLOutputType($type, $subType, $reflector, $docBlockObj);
 	}
@@ -39,7 +39,7 @@ class SubscriptionTypeMapper implements RootTypeMapperInterface {
 		?InputType $subType,
 		string $argumentName,
 		ReflectionMethod|ReflectionProperty $reflector,
-		DocBlock $docBlockObj
+		DocBlock $docBlockObj,
 	): InputType&GraphQLType {
 		return $this->next->toGraphQLInputType($type, $subType, $argumentName, $reflector, $docBlockObj);
 	}

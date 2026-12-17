@@ -5,9 +5,9 @@ namespace Interweber\GraphQL\Filter;
 
 use Cake\Database\Expression\QueryExpression;
 use Cake\Database\ExpressionInterface;
+use Cake\Database\Query\SelectQuery as DbSelectQuery;
 use Cake\Http\Exception\InternalErrorException;
 use Cake\ORM\Query\SelectQuery;
-use Cake\Database\Query\SelectQuery as DbSelectQuery;
 use Interweber\GraphQL\Filter\Matcher\Matcher;
 
 class Filter {
@@ -15,7 +15,7 @@ class Filter {
 	 * @param array<QueryExpression|Matcher|\Closure|null> $filters
 	 */
 	protected function __construct(
-		protected array $filters
+		protected array $filters,
 	) {
 	}
 

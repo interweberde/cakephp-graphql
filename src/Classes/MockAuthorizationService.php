@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Interweber\GraphQL\Classes;
 
@@ -24,7 +25,7 @@ class MockAuthorizationService implements AuthorizationServiceInterface {
 		throw new NotImplementedException();
 	}
 
-	public function skipAuthorization() {
+	public function skipAuthorization(): void {
 		throw new NotImplementedException();
 	}
 }

@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Interweber\GraphQL\Handler;
 
@@ -15,7 +16,7 @@ class DataHandler {
 	protected \Cake\ORM\Table $model;
 
 	/**
-	 * @param class-string<T>|T $model
+	 * @param T|class-string<T> $model
 	 */
 	public function __construct($model) {
 		if ($model instanceof \Cake\ORM\Table) {

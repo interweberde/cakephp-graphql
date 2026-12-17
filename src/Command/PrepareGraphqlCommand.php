@@ -3,22 +3,16 @@ declare(strict_types=1);
 
 namespace Interweber\GraphQL\Command;
 
-use App\Classes\CountryMap;
-use App\Classes\Enum\Country;
-use App\Classes\Enum\UserTokenType;
-use App\Model\Entity\Classification;
 use Cake\Cache\Cache;
 use Cake\Command\Command;
 use Cake\Console\Arguments;
 use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
-use Cake\Core\Configure;
 use Cake\Core\Plugin;
 use Cake\Event\Event;
 use Cake\Event\EventManager;
 use Kcs\ClassFinder\Finder\ComposerFinder;
 use Kcs\ClassFinder\Finder\FinderInterface;
-use ReflectionMethod;
 use function DI\autowire;
 
 /**
@@ -38,14 +32,14 @@ class PrepareGraphqlCommand extends Command {
 		return $parser;
 	}
 
-	protected function buildClassList() {
+	protected function buildClassList(): void {
 		$cache = Cache::pool('graphql');
 
 		$pluginPath = Plugin::classPath('Interweber/GraphQL');
 		$path = str_replace(ROOT . DS, '', $pluginPath);
 
 		$result = EventManager::instance()->dispatch(
-			new Event('getGraphQlClassNameMapper', null)
+			new Event('getGraphQlClassNameMapper', null),
 		)->getResult();
 
 		if ($result) {
@@ -97,7 +91,7 @@ class PrepareGraphqlCommand extends Command {
 use function DI\\autowire;
 return [
 $content
-];"
+];",
 		);
 	}
 
@@ -106,7 +100,7 @@ $content
 	 *
 	 * @param \Cake\Console\Arguments $args The command arguments.
 	 * @param \Cake\Console\ConsoleIo $io The console io
-	 * @return null|void|int The exit code or null for success
+	 * @return int|null|void The exit code or null for success
 	 */
 	public function execute(Arguments $args, ConsoleIo $io) {
 		$this->buildClassList();

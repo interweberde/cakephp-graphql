@@ -26,7 +26,7 @@ class FoosController extends BaseController {
 		ResolveInfo $resolveInfo,
 		#[InjectUser]
 		User $identity,
-		ID $id
+		ID $id,
 	): Foo {
 		return $this->dataHandler->fetchEntityByPK($resolveInfo, $identity, $id);
 	}
@@ -36,7 +36,7 @@ class FoosController extends BaseController {
 	 * @param User $identity
 	 * @param FoosFilter|null $filter
 	 * @param FoosSorter|null $sorter
-	 * @return Foo[]|CakeORMPaginationResult
+	 * @return CakeORMPaginationResult|array<Foo>
 	 * @psalm-return CakeORMPaginationResult<Foo>
 	 */
 	#[Query]
@@ -45,7 +45,7 @@ class FoosController extends BaseController {
 		#[InjectUser]
 		User $identity,
 		?FoosFilter $filter,
-		?FoosSorter $sorter
+		?FoosSorter $sorter,
 	): CakeORMPaginationResult {
 		return $this->dataHandler->fetchEntities($resolveInfo, $identity, $filter, $sorter);
 	}
@@ -56,7 +56,7 @@ class FoosController extends BaseController {
 		#[InjectUser]
 		User $identity,
 		#[UseInputType(inputType: 'CreateFoo')]
-		Foo $foo
+		Foo $foo,
 	): Foo {
 		return $this->dataHandler->createEntity($resolveInfo, $identity, $foo);
 	}
@@ -67,7 +67,7 @@ class FoosController extends BaseController {
 		#[InjectUser]
 		User $identity,
 		#[UseInputType(inputType: 'UpdateFoo')]
-		Foo $foo
+		Foo $foo,
 	): Foo {
 		return $this->dataHandler->updateEntity($resolveInfo, $identity, $foo);
 	}
@@ -76,7 +76,7 @@ class FoosController extends BaseController {
 	public function deleteFoo(
 		#[InjectUser]
 		User $identity,
-		ID $id
+		ID $id,
 	): bool {
 		return $this->dataHandler->deleteEntity($identity, 'id', $id);
 	}

@@ -7,7 +7,6 @@ use Authorization\AuthorizationServiceInterface;
 use Authorization\Policy\Exception\MissingPolicyException;
 use Authorization\Policy\ResultInterface;
 use Cake\ORM\Entity;
-use Cake\ORM\Query;
 use Interweber\GraphQL\Classes\UserInterface;
 
 /**
@@ -52,7 +51,7 @@ class User extends Entity implements UserInterface {
 			throw new MissingPolicyException(
 				sprintf("Missing Policy for '%s'", get_class($resource->getRepository())),
 				(int) $e->getCode(),
-				$e
+				$e,
 			);
 		}
 	}

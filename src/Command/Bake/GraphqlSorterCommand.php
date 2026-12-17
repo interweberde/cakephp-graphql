@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Interweber\GraphQL\Command\Bake;
 
@@ -23,32 +24,31 @@ class GraphqlSorterCommand extends SimpleBakeCommand {
 		return '';
 	}
 
-	protected function bake(string $name, Arguments $args, ConsoleIo $io): void
-    {
-        $contents = $this->createTemplateRenderer()
-            ->set('name', $name)
-            ->set($this->templateData($args))
-            ->generate('Interweber/GraphQL.graphqlSorter.php');
+	protected function bake(string $name, Arguments $args, ConsoleIo $io): void {
+		$contents = $this->createTemplateRenderer()
+			->set('name', $name)
+			->set($this->templateData($args))
+			->generate('Interweber/GraphQL.graphqlSorter.php');
 
-        $filename = $this->getPath($args) . sprintf("%sSorter.php", $name);
-        $io->createFile($filename, $contents, $this->force);
+		$filename = $this->getPath($args) . sprintf('%sSorter.php', $name);
+		$io->createFile($filename, $contents, $this->force);
 
 		$contents = $this->createTemplateRenderer()
-            ->set('name', $name)
-            ->set($this->templateData($args))
-            ->generate('Interweber/GraphQL.graphqlSorterFields.php');
+			->set('name', $name)
+			->set($this->templateData($args))
+			->generate('Interweber/GraphQL.graphqlSorterFields.php');
 
-        $filename = $this->getPath($args) . sprintf("%sSorterFields.php", $name);
-        $io->createFile($filename, $contents, $this->force);
+		$filename = $this->getPath($args) . sprintf('%sSorterFields.php', $name);
+		$io->createFile($filename, $contents, $this->force);
 
-        $emptyFile = $this->getPath($args) . '.gitkeep';
-        $this->deleteEmptyFile($emptyFile, $io);
-    }
+		$emptyFile = $this->getPath($args) . '.gitkeep';
+		$this->deleteEmptyFile($emptyFile, $io);
+	}
 
 	public function templateData(Arguments $arguments): array {
 		['namespace' => $namespace] = parent::templateData($arguments);
 
- 		$name = $this->_getName($arguments->getArgumentAt(0));
+		$name = $this->_getName($arguments->getArgumentAt(0));
 		$name = Inflector::camelize($name);
 
 		$currentModelName = $name;

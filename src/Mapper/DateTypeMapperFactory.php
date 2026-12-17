@@ -10,7 +10,7 @@ use TheCodingMachine\GraphQLite\Mappers\Root\RootTypeMapperInterface;
 class DateTypeMapperFactory implements RootTypeMapperFactoryInterface {
 	public function create(
 		RootTypeMapperInterface $next,
-		RootTypeMapperFactoryContext $context
+		RootTypeMapperFactoryContext $context,
 	): RootTypeMapperInterface {
 		return new DateTypeMapper($next);
 	}

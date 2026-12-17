@@ -17,7 +17,7 @@
     },
     "require-dev": {
         "cakephp/cakephp-codesniffer": "^5.1.1",
-        "interweberde/interweber-cs": "^3.0.0",
+        "interweberde/interweber-cs": "^4.0.0",
         "jetbrains/phpstorm-attributes": "^1.1",
         "phpunit/phpunit": "^12.5.48",
         "sirbrillig/phpcs-variable-analysis": "^2.8",

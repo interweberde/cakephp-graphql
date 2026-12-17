@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Interweber\GraphQL\Command\Bake;
 
@@ -19,7 +20,7 @@ class GraphqlFilterCommand extends SimpleBakeCommand {
 	}
 
 	public function fileName(string $name): string {
-		return sprintf("%sFilter.php", $name);
+		return sprintf('%sFilter.php', $name);
 	}
 
 	public function template(): string {
@@ -29,7 +30,7 @@ class GraphqlFilterCommand extends SimpleBakeCommand {
 	public function templateData(Arguments $arguments): array {
 		['namespace' => $namespace] = parent::templateData($arguments);
 
- 		$name = $this->_getName($arguments->getArgumentAt(0));
+		$name = $this->_getName($arguments->getArgumentAt(0));
 		$name = Inflector::camelize($name);
 
 		$currentModelName = $name;
@@ -58,7 +59,7 @@ class GraphqlFilterCommand extends SimpleBakeCommand {
 		$hasUuid = $pk !== 'uuid' && $schema->hasColumn('uuid');
 		if ($hasUuid) {
 			// we'll use uuid as id.
-			$fields = array_filter($fields, fn($f) => $f !== 'uuid');
+			$fields = array_filter($fields, fn ($f) => $f !== 'uuid');
 		}
 
 		$assocs = $modelObj->associations();
@@ -84,9 +85,8 @@ class GraphqlFilterCommand extends SimpleBakeCommand {
 				}
 
 				$assocs = collection($assocs)->filter(
-					fn (Association $assoc) =>
-						$assoc->getName() !== 'Parent' . $pluralName
-						&& $assoc->getName() !== 'Child' . $pluralName
+					fn (Association $assoc) => $assoc->getName() !== 'Parent' . $pluralName
+						&& $assoc->getName() !== 'Child' . $pluralName,
 				);
 			}
 		}
@@ -97,9 +97,8 @@ class GraphqlFilterCommand extends SimpleBakeCommand {
 			if ($Translate instanceof TranslateBehavior) {
 				$TranslateAssocAlias = $Translate->getStrategy()->getTranslationTable()->getAlias();
 				$assocs = collection($assocs)->filter(
-					fn (Association $assoc) => $assoc->getName() !== $TranslateAssocAlias
+					fn (Association $assoc) => $assoc->getName() !== $TranslateAssocAlias,
 				);
-
 			}
 		}
 

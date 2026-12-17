@@ -13,7 +13,7 @@ abstract class BaseMatcher extends Matcher {
 		protected $neq,
 		protected $in,
 		protected $nin,
-		protected ?bool $null
+		protected ?bool $null,
 	) {
 	}
 

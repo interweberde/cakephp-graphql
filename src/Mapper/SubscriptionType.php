@@ -15,7 +15,7 @@ class SubscriptionType extends ScalarType {
 	/**
 	 * @var string|null
 	 */
-	public string|null $description = 'Empty Stub';
+	public ?string $description = 'Empty Stub';
 
 	public function parseValue($value): null {
 		return null;

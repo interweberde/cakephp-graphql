@@ -22,7 +22,7 @@ class FooFactory extends BaseFactory {
 		?\Cake\I18n\DateTime $datetime,
 		?float $float,
 		?int $int,
-		?string $str
+		?string $str,
 	): Foo {
 		return $this->model->newEntity([
 			'foo_bool' => $bool,
@@ -42,7 +42,7 @@ class FooFactory extends BaseFactory {
 		?\Cake\I18n\DateTime $datetime,
 		?float $float,
 		?int $int,
-		?string $str
+		?string $str,
 	): Foo {
 		$entity = $this->model->get((string) $id);
 

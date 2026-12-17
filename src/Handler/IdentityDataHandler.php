@@ -1,11 +1,10 @@
 <?php
+declare(strict_types=1);
 
 namespace Interweber\GraphQL\Handler;
 
-use Authorization\AuthorizationServiceInterface;
 use Cake\Datasource\EntityInterface;
 use Cake\ORM\Entity as E;
-use Cake\ORM\TableRegistry;
 use GraphQL\Type\Definition\ResolveInfo;
 use Interweber\GraphQL\Classes\CakeORMPaginationResult;
 use Interweber\GraphQL\Classes\QueryOptimizer;
@@ -22,7 +21,7 @@ use TheCodingMachine\GraphQLite\Types\ID;
  */
 class IdentityDataHandler extends DataHandler {
 	/**
-	 * @param class-string<T>|T $model
+	 * @param T|class-string<T> $model
 	 */
 	public function __construct($model) {
 		parent::__construct($model);
@@ -41,7 +40,7 @@ class IdentityDataHandler extends DataHandler {
 		UserInterface $user,
 		?Filter $filter = null,
 		?Sorter $sorter = null,
-		string $scope = 'list'
+		string $scope = 'list',
 	): CakeORMPaginationResult {
 		$query = $this->model->find();
 		$query = QueryOptimizer::optimizeQuery($query, $resolveInfo, $user, $scope, true);
@@ -69,7 +68,7 @@ class IdentityDataHandler extends DataHandler {
 		ResolveInfo $resolveInfo,
 		UserInterface $user,
 		EntityInterface $entity,
-		string $scope = 'show'
+		string $scope = 'show',
 	) {
 		if ($entity->get('_locale') && $this->model->hasBehavior('Translate')) {
 			$this->model->setLocale($entity->get('_locale'));
@@ -90,7 +89,7 @@ class IdentityDataHandler extends DataHandler {
 		ResolveInfo $resolveInfo,
 		UserInterface $user,
 		mixed $id,
-		string $scope = 'show'
+		string $scope = 'show',
 	) {
 		$pk = $this->model->getPrimaryKey();
 
@@ -114,7 +113,7 @@ class IdentityDataHandler extends DataHandler {
 		UserInterface $user,
 		string $field,
 		ID|string|int $id,
-		string $scope = 'show'
+		string $scope = 'show',
 	) {
 		$query = $this->model->find()->where([
 			$this->model->aliasField($field) => (string) $id,
@@ -142,7 +141,7 @@ class IdentityDataHandler extends DataHandler {
 		ResolveInfo $resolveInfo,
 		UserInterface $user,
 		EntityInterface $entity,
-		string $fetchScope = 'show'
+		string $fetchScope = 'show',
 	) {
 		if (!$user->can('create', $entity)) {
 			throw new ForbiddenException();
@@ -165,7 +164,7 @@ class IdentityDataHandler extends DataHandler {
 		ResolveInfo $resolveInfo,
 		UserInterface $user,
 		EntityInterface $entity,
-		string $fetchScope = 'show'
+		string $fetchScope = 'show',
 	) {
 		if (!$user->can('update', $entity)) {
 			throw new ForbiddenException();
@@ -179,7 +178,7 @@ class IdentityDataHandler extends DataHandler {
 	public function deleteEntity(
 		UserInterface $user,
 		string $field,
-		ID $id
+		ID $id,
 	): bool {
 		$entity = $this->fetchEntityByField(null, $user, $field, $id);
 		if (!$user->can('delete', $entity)) {

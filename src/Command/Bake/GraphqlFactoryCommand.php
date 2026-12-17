@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 namespace Interweber\GraphQL\Command\Bake;
 
@@ -17,7 +18,7 @@ class GraphqlFactoryCommand extends SimpleBakeCommand {
 	}
 
 	public function fileName(string $name): string {
-		return sprintf("%sFactory.php", $this->_entityName($name));
+		return sprintf('%sFactory.php', $this->_entityName($name));
 	}
 
 	public function template(): string {
@@ -33,7 +34,7 @@ class GraphqlFactoryCommand extends SimpleBakeCommand {
 				'choices' => [
 					'create',
 					'update',
-				]
+				],
 			]);
 
 		return $parser;
@@ -42,7 +43,7 @@ class GraphqlFactoryCommand extends SimpleBakeCommand {
 	public function templateData(Arguments $arguments): array {
 		['namespace' => $namespace] = parent::templateData($arguments);
 
- 		$name = $this->_getName($arguments->getArgumentAt(0));
+		$name = $this->_getName($arguments->getArgumentAt(0));
 		$name = Inflector::camelize($name);
 
 		$currentModelName = $name;
@@ -104,7 +105,7 @@ class GraphqlFactoryCommand extends SimpleBakeCommand {
 		}
 
 		$properties = [];
-        foreach ($schema->columns() as $column) {
+		foreach ($schema->columns() as $column) {
 			if (in_array($column, $skipFields)) {
 				continue;
 			}
@@ -113,19 +114,19 @@ class GraphqlFactoryCommand extends SimpleBakeCommand {
 				continue;
 			}
 
-            $columnSchema = $schema->getColumn($column);
+			$columnSchema = $schema->getColumn($column);
 
 			$type = $columnSchema['type'];
 
 			$assoc = array_search($column, $assocKeys) ?: null;
 
-            $properties[$column] = [
-                'kind' => $assoc ? 'assoc' : 'column',
-                'type' => $assoc ? 'ID' : $type,
-                'null' => $columnSchema['null'],
+			$properties[$column] = [
+				'kind' => $assoc ? 'assoc' : 'column',
+				'type' => $assoc ? 'ID' : $type,
+				'null' => $columnSchema['null'],
 				'assoc' => $assoc,
-            ];
-        }
+			];
+		}
 
 		$hasTranslate = $modelObj->hasBehavior('Translate');
 

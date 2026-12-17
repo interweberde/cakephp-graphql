@@ -11,7 +11,7 @@ class StaticRequestHandler implements RequestHandlerInterface {
 	/**
 	 * @var \Psr\Http\Message\ResponseInterface
 	 */
-	private $response;
+	private \Psr\Http\Message\ResponseInterface $response;
 
 	public function __construct(ResponseInterface $response) {
 		$this->response = $response;

@@ -10,7 +10,6 @@ use Cake\Core\PluginApplicationInterface;
 use Cake\Http\MiddlewareQueue;
 use Cake\Routing\RouteBuilder;
 use Interweber\GraphQL\Classes\SchemaGenerator;
-use TheCodingMachine\GraphQLite\SchemaFactory;
 
 /**
  * Plugin for GraphQL
