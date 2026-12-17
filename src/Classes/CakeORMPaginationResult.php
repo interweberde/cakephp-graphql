@@ -57,7 +57,7 @@ class CakeORMPaginationResult implements PaginationResult {
 
 		$count = $this->count();
 
-		$page = (int) ceil((float) $offset / $limit) + 1;
+		$page = (int) ceil((float) ($offset / $limit)) + 1;
 		if ($offset < $count) {
 			try {
 				$results = $paginator->paginate($this->query, [
