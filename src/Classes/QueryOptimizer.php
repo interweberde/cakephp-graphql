@@ -15,7 +15,6 @@ use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\Table;
 use Cake\Utility\Hash;
 use Cake\Utility\Inflector;
-use GraphQL\Type\Definition\OutputType;
 use GraphQL\Type\Definition\ResolveInfo;
 use GraphQL\Type\Definition\Type;
 use GraphQL\Type\Definition\WrappingType;
@@ -548,8 +547,8 @@ class QueryOptimizer {
 				[
 					$Model->getEntityClass(),
 					static::getLookupClass($info->returnType),
-				]
-			)
+				],
+			),
 		);
 
 		$_fields = $info->getFieldSelection(6);

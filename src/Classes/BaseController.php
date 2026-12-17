@@ -41,6 +41,7 @@ class BaseController {
 		$table = $this->getTableLocator()->get($modelClass);
 		$this->model = $table;
 
+		// phpcs:ignore SlevomatCodingStandard.Commenting.InlineDocCommentDeclaration.InvalidFormat
 		/** @var AuthenticationServiceDataHandler<T ,E> */
 		$this->dataHandler = new AuthenticationServiceDataHandler($this->model, $authorizationService);
 	}

@@ -25,6 +25,7 @@ class MockAuthorizationService implements AuthorizationServiceInterface {
 		throw new NotImplementedException();
 	}
 
+	// phpcs:ignore SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingNativeTypeHint
 	public function skipAuthorization() {
 		throw new NotImplementedException();
 	}

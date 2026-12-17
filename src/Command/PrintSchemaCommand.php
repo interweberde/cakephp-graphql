@@ -9,11 +9,11 @@ use Cake\Console\Arguments;
 use Cake\Console\CommandFactoryInterface;
 use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
-use League\Container\DefinitionContainerInterface;
 use Cake\Event\Event;
 use GraphQL\Utils\SchemaPrinter;
 use Interweber\GraphQL\Classes\MockAuthorizationService;
 use Interweber\GraphQL\Classes\SchemaGenerator;
+use League\Container\DefinitionContainerInterface;
 
 /**
  * PrintSchema command.
