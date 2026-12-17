@@ -14,7 +14,7 @@ use Iterator;
  *
  * @package GraphQL\Classes
  * @template T
- * @implements \Interweber\GraphQL\Classes\PaginationResult<array-key, T>
+ * @implements \Interweber\GraphQL\Classes\PaginationResult<T>
  */
 class CakeORMPaginationResult implements PaginationResult {
 	protected SelectQuery $query;
@@ -41,7 +41,7 @@ class CakeORMPaginationResult implements PaginationResult {
 
 	/**
 	 * @inheritDoc
-	 * @psalm-return \Interweber\GraphQL\Classes\CakeORMPaginationPage<T>
+	 * @return \Interweber\GraphQL\Classes\CakeORMPaginationPage<T>
 	 * @throws RecordNotFoundException
 	 */
 	public function take($offset, $limit) {
@@ -71,6 +71,7 @@ class CakeORMPaginationResult implements PaginationResult {
 			$results = [];
 		}
 
+		/** @var \Interweber\GraphQL\Classes\CakeORMPaginationPage<T> */
 		return new CakeORMPaginationPage(collection($results), $offset, $page, $limit, $count, $this->mapResult);
 	}
 
@@ -91,17 +92,17 @@ class CakeORMPaginationResult implements PaginationResult {
 
 	/**
 	 * @inheritDoc
-	 * @psalm-suppress ImplementedReturnTypeMismatch
-	 * @return Iterator
-	 * @psalm-return Iterator<array-key, T>
+	 * @return Iterator<array-key, T>
 	 */
 	#[\ReturnTypeWillChange]
 	public function getIterator() {
 		$res = $this->query->all();
 		if ($this->mapResult) {
+			/** @var Iterator<array-key, T> */
 			return $res->map($this->mapResult);
 		}
 
+		/** @var Iterator<array-key, T> */
 		return $res;
 	}
 }

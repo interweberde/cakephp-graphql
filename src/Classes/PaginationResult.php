@@ -9,8 +9,8 @@ use Porpaginas\Result;
  * Interface PaginationResult
  *
  * @package GraphQL\Classes
- * @template TKey
  * @template TValue
+ * @extends Result<TValue>
  */
 interface PaginationResult extends Result {
 }

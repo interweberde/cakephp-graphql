@@ -9,8 +9,8 @@ use Porpaginas\Page;
  * Interface PaginationPage
  *
  * @package GraphQL\Classes
- * @template TKey
  * @template TValue
+ * @extends Page<TValue>
  */
 interface PaginationPage extends Page {
 }

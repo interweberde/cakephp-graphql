@@ -10,7 +10,7 @@ use Cake\Collection\CollectionInterface;
  *
  * @package GraphQL\Classes
  * @template T
- * @implements \Interweber\GraphQL\Classes\PaginationPage<array-key, T>
+ * @implements \Interweber\GraphQL\Classes\PaginationPage<T>
  */
 class CakeORMPaginationPage implements PaginationPage {
 	/**

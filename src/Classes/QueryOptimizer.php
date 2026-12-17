@@ -80,14 +80,12 @@ class QueryOptimizer {
 
 	/**
 	 * @template T of \Cake\Datasource\EntityInterface
-	 * @psalm-param T $entity
-	 * @psalm-return T
-	 * @param \Cake\Datasource\EntityInterface $entity
+	 * @param T $entity
 	 * @param \GraphQL\Type\Definition\ResolveInfo $info
 	 * @param \Authorization\IdentityInterface $identity
 	 * @param array<string, string>|string $authorizationScopes
 	 * @param bool $pagination
-	 * @return \Cake\Datasource\EntityInterface
+	 * @return T
 	 * @see QueryOptimizer::optimizeQuery()
 	 */
 	public static function loadRequestedFieldsIntoEntity(EntityInterface $entity, ResolveInfo $info, IdentityInterface $identity, string|array $authorizationScopes, bool $pagination = false): EntityInterface {
@@ -96,15 +94,13 @@ class QueryOptimizer {
 
 	/**
 	 * @template T of EntityInterface
-	 * @psalm-param T $entity
-	 * @psalm-return T
-	 * @param EntityInterface $entity
+	 * @param T $entity
 	 * @param ResolveInfo $info
 	 * @param AuthorizationServiceInterface $authorizationService
 	 * @param IdentityInterface|null $identity
 	 * @param array<string, string>|string $authorizationScopes
 	 * @param bool $pagination
-	 * @return EntityInterface
+	 * @return T
 	 * @see QueryOptimizer::optimizeQuery()
 	 */
 	public static function loadRequestedFieldsIntoEntityWithOptionalUser(EntityInterface $entity, ResolveInfo $info, AuthorizationServiceInterface $authorizationService, ?IdentityInterface $identity, string|array $authorizationScopes, bool $pagination = false): EntityInterface {
@@ -113,14 +109,12 @@ class QueryOptimizer {
 
 	/**
 	 * @template T of EntityInterface
-	 * @psalm-param array<T> $entities
-	 * @psalm-return array<T>
-	 * @param EntityInterface $entity
+	 * @param T $entity
 	 * @param ResolveInfo $info
 	 * @param callable(string $scope, SelectQuery $query): SelectQuery $applyScope
 	 * @param array|string $authorizationScopes
 	 * @param bool $pagination
-	 * @return EntityInterface
+	 * @return T
 	 */
 	public static function loadRequestedFieldsIntoEntityWithCustomApplyScope(EntityInterface $entity, ResolveInfo $info, callable $applyScope, string|array $authorizationScopes, bool $pagination = false): EntityInterface {
 		$authorizationScopes = static::_prepareAuthorizationScopes($authorizationScopes);
@@ -137,14 +131,12 @@ class QueryOptimizer {
 
 	/**
 	 * @template T of \Cake\Datasource\EntityInterface
-	 * @psalm-param array<T> $entities
-	 * @psalm-return array<T>
-	 * @param array<\Cake\Datasource\EntityInterface> $entities
+	 * @param array<T> $entities
 	 * @param \GraphQL\Type\Definition\ResolveInfo $info
 	 * @param \Authorization\IdentityInterface $identity
 	 * @param array<string, string>|string $authorizationScopes
 	 * @param bool $pagination
-	 * @return array<\Cake\Datasource\EntityInterface>
+	 * @return array<T>
 	 * @see QueryOptimizer::optimizeQuery()
 	 */
 	public static function loadRequestedFieldsIntoEntities(array $entities, ResolveInfo $info, IdentityInterface $identity, string|array $authorizationScopes, bool $pagination = false): array {
@@ -153,15 +145,13 @@ class QueryOptimizer {
 
 	/**
 	 * @template T of \Cake\Datasource\EntityInterface
-	 * @psalm-param array<T> $entities
-	 * @psalm-return array<T>
-	 * @param array<\Cake\Datasource\EntityInterface> $entities
+	 * @param array<T> $entities
 	 * @param \GraphQL\Type\Definition\ResolveInfo $info
 	 * @param AuthorizationServiceInterface $authorizationService
 	 * @param \Authorization\IdentityInterface|null $identity
 	 * @param array<string, string>|string $authorizationScopes
 	 * @param bool $pagination
-	 * @return array<\Cake\Datasource\EntityInterface>
+	 * @return array<T>
 	 * @see QueryOptimizer::optimizeQuery()
 	 */
 	public static function loadRequestedFieldsIntoEntitiesWithOptionalUser(array $entities, ResolveInfo $info, AuthorizationServiceInterface $authorizationService, ?IdentityInterface $identity, string|array $authorizationScopes, bool $pagination = false): array {
@@ -170,14 +160,12 @@ class QueryOptimizer {
 
 	/**
 	 * @template T of \Cake\Datasource\EntityInterface
-	 * @psalm-param array<T> $entities
-	 * @psalm-return array<T>
-	 * @param array $entities
+	 * @param array<T> $entities
 	 * @param ResolveInfo $info
 	 * @param callable(string $scope, SelectQuery $query): SelectQuery $applyScope
 	 * @param array|string $authorizationScopes
 	 * @param bool $pagination
-	 * @return array|array<T>
+	 * @return array<T>
 	 * @see QueryOptimizer::optimizeQuery()
 	 */
 	public static function loadRequestedFieldsIntoEntitiesWithCustomApplyScope(array $entities, ResolveInfo $info, callable $applyScope, string|array $authorizationScopes, bool $pagination = false): array {
@@ -273,6 +261,7 @@ class QueryOptimizer {
 					$entityReflection = new ReflectionClass($lookupType);
 					$fields = $entityReflection->getAttributes(MagicField::class);
 
+					/** @var array<array{ 0: string, 1: string }> $res */
 					$res = array_filter(
 						array_map(
 							static fn (\ReflectionAttribute $attr) => [
@@ -763,7 +752,7 @@ class QueryOptimizer {
 	/**
 	 * @param \Cake\ORM\Table $Model
 	 * @param string $field
-	 * @param callable(string $field): bool|string|null $validateField
+	 * @param callable(string $field): (bool|string|null) $validateField
 	 * @return string|null
 	 * @throws \ReflectionException
 	 */

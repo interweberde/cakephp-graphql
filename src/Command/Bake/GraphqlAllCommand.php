@@ -84,7 +84,10 @@ class GraphqlAllCommand extends BakeCommand {
 		$this->extractCommonProperties($args);
 		/** @var \Cake\Database\Connection $connection */
 		$connection = ConnectionManager::get($this->connection);
+		/** @psalm-suppress InternalClass */
+		/** @psalm-suppress InternalMethod */
 		$scanner = new TableScanner($connection);
+		/** @psalm-suppress InternalMethod */
 		foreach ($scanner->listUnskipped() as $table) {
 			$table = $this->_modelNameFromKey($table);
 

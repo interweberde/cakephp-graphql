@@ -89,6 +89,7 @@ class GraphqlController extends Controller {
 				}
 
 				if ($prev instanceof RecordNotFoundException) {
+					/** @psalm-suppress RedundantCondition */
 					if ($error instanceof Error) {
 						$err = new \Interweber\GraphQL\Exception\RecordNotFoundException(
 							'Record not found',
