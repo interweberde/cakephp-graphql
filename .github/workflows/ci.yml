@@ -1,4 +1,4 @@
-name: Workflow for Codecov example-php
+name: CI
 on:
   push:
     branches:
@@ -8,44 +8,68 @@ on:
     - master
 jobs:
   run:
-    runs-on: ubuntu-latest
+    name: Testsuite
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['8.3', '8.5', '8.6']
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-      - name: Set up php 8.2
-        uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup php
+        uses: "shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240" # 2.37.2
         with:
-          php-version: '8.2'
-          extensions: mbstring, intl, apcu, memcached, redis, pdo_sqlite
+          php-version: ${{ matrix.php-version }}
+          extensions: mbstring, intl, apcu, pdo_sqlite
           coverage: xdebug
-          tools: composer, cs2pr
+          ini-values: apc.enable_cli = 1, zend.assertions = 1
 
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-
-      - name: Get date part for cache key
-        id: key-date
-        run: echo "date=$(date +'%Y-%m')" >> $GITHUB_OUTPUT
-
-      - name: Cache composer dependencies
-        uses: actions/cache@v3
+      - name: Composer install
+        uses: "ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda" # 4.0.0
         with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ steps.key-date.outputs.date }}-${{ hashFiles('composer.json', 'TestApp/composer.json') }}
+          dependency-versions: ${{ matrix.dependencies }}
+          composer-options: "${{ matrix.composer-options }}"
 
-      - name: Install dependencies
-        run: composer install -n && composer dump-autoload
-
-      - name: Install dependencies
-        working-directory: ./TestApp
-        run: composer install -n && composer dump-autoload
+      - name: Composer install TestApp
+        uses: "ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda" # 4.0.0
+        with:
+          working-directory: "TestApp"
+          dependency-versions: ${{ matrix.dependencies }}
+          composer-options: "${{ matrix.composer-options }}"
 
       - name: Run tests and collect coverage
         run: vendor/bin/phpunit --coverage-clover coverage.xml
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v3
+        if: matrix.php-version == '8.3'
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+  cs-stan:
+    name: Coding Standard & Static Analysis
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup php
+        uses: "shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240" # 2.37.2
+        with:
+          php-version: 8.3
+          extensions: mbstring, intl, pdo_sqlite
+          coverage: none
+          tools: cs2pr
+
+      - name: Composer install
+        uses: "ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda" # 4.0.0
+        with:
+          dependency-versions: ${{ matrix.dependencies }}
+          composer-options: "${{ matrix.composer-options }}"
+
+      - name: Composer install TestApp
+        uses: "ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda" # 4.0.0
+        with:
+          working-directory: "TestApp"
+          dependency-versions: ${{ matrix.dependencies }}
+          composer-options: "${{ matrix.composer-options }}"
 
       - name: Run PHPCS
         id: phpcs
