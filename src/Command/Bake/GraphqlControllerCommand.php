@@ -60,7 +60,7 @@ class GraphqlControllerCommand extends SimpleBakeCommand {
 		$model = TableRegistry::getTableLocator()->get($modelName);
 		$hasTranslate = $model->hasBehavior('Translate');
 
-		$allow = $arguments->getMultipleOption('allow_unauthenticated');
+		$allow = $arguments->getArrayOption('allow_unauthenticated');
 		$allowUnauthenticatedIndex = $allow && in_array('index', $allow);
 		$allowUnauthenticatedView = $allow && in_array('view', $allow);
 		$allowUnauthenticatedCreate = $allow && in_array('create', $allow);

@@ -130,7 +130,7 @@ class GraphqlFactoryCommand extends SimpleBakeCommand {
 
 		$hasTranslate = $modelObj->hasBehavior('Translate');
 
-		$allow = $arguments->getMultipleOption('allow_unauthenticated');
+		$allow = $arguments->getArrayOption('allow_unauthenticated');
 		$allowUnauthenticatedCreate = $allow && in_array('create', $allow);
 		$allowUnauthenticatedUpdate = $allow && in_array('update', $allow);
 
