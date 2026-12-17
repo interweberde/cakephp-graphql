@@ -9,6 +9,7 @@ use Cake\Console\Arguments;
 use Cake\Console\CommandFactoryInterface;
 use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
+use League\Container\DefinitionContainerInterface;
 use Cake\Event\Event;
 use GraphQL\Utils\SchemaPrinter;
 use Interweber\GraphQL\Classes\MockAuthorizationService;
@@ -46,7 +47,14 @@ class PrintSchemaCommand extends Command {
 	 * @return int|null|void The exit code or null for success
 	 */
 	public function execute(Arguments $args, ConsoleIo $io) {
-		$this->schemaGenerator->getContainer()->add(AuthorizationServiceInterface::class, new MockAuthorizationService());
+		$container = $this->schemaGenerator->getContainer();
+		if (!$container->has(AuthorizationServiceInterface::class)) {
+			if ($container instanceof DefinitionContainerInterface) {
+				$container->add(AuthorizationServiceInterface::class, new MockAuthorizationService());
+			} else {
+				throw new \InvalidArgumentException('AuthorizationServiceInterface is not available in Container and Container does not implement DefinitionContainerInterface for automatic addition. Please add the definition for AuthorizationServiceInterface into your container.');
+			}
+		}
 
 		$schemaFactory = $this->schemaGenerator->getSchemaFactory();
 

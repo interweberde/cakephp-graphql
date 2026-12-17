@@ -6,6 +6,7 @@ namespace Interweber\GraphQL\Controller;
 use Authentication\Controller\Component\AuthenticationComponent;
 use Authorization\AuthorizationServiceInterface;
 use Authorization\Controller\Component\AuthorizationComponent;
+use League\Container\DefinitionContainerInterface;
 use Cake\Controller\ComponentRegistry;
 use Cake\Controller\Controller;
 use Cake\Core\Configure;
@@ -117,7 +118,14 @@ class GraphqlController extends Controller {
 			return WebonyxErrorHandler::errorHandler($errors, $formatter);
 		};
 
-		$this->schemaGenerator->getContainer()->add(AuthorizationServiceInterface::class, $this->request->getAttribute('authorization'));
+		$container = $this->schemaGenerator->getContainer();
+		if (!$container->has(AuthorizationServiceInterface::class)) {
+			if ($container instanceof DefinitionContainerInterface) {
+				$container->add(AuthorizationServiceInterface::class, $this->request->getAttribute('authorization'));
+			} else {
+				throw new \InvalidArgumentException('AuthorizationServiceInterface is not available in Container and Container does not implement DefinitionContainerInterface for automatic addition. Please add the definition for AuthorizationServiceInterface into your container.');
+			}
+		}
 
 		$schemaFactory = $this->schemaGenerator->getSchemaFactory();
 
